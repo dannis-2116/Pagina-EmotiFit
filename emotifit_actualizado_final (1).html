@@ -1,0 +1,1224 @@
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotifit - Plataforma Empresarial Premium</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Importar fuente Poppins */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        /* Variables CSS para colores y sombras */
+        :root {
+            --bg: #0f0f23; --bg2: #1a1a2e; --text: #ffffff; --text2: #b8c5d6;
+            --gold: #ffd700; --blue: #4facfe; --purple: #7b68ee;
+            --glass: rgba(255, 255, 255, 0.1); --border: rgba(255, 255, 255, 0.2);
+            --shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        }
+
+        /* Estilos globales */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;                      
+            background: linear-gradient(135deg, var(--bg) 0%, var(--bg2) 100%);
+            color: var(--text); scroll-behavior: smooth;
+        }
+
+        /* Header */
+        .header {
+            position: fixed; top: 0; left: 0; right: 0;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(15, 15, 35, 0.95); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border); z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        .logo {
+            font-size: 1.8rem; font-weight: 700;
+            background: linear-gradient(45deg, var(--gold), var(--blue));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            cursor: pointer; transition: all 0.3s ease;
+        }
+        .logo:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.3));
+        }
+        .btn-icon {
+            background: var(--glass); border: 1px solid var(--border); border-radius: 50%;
+            width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;
+            color: var(--text); cursor: pointer; transition: all 0.3s ease;
+            backdrop-filter: blur(10px); margin-left: 1rem;
+        }
+        .btn-icon:hover { transform: translateY(-2px); box-shadow: var(--shadow); color: var(--gold); }
+
+        /* Sidebar de navegación */
+        .nav-sidebar {
+            position: fixed; top: 80px; left: 0;
+            width: 250px; height: calc(100vh - 80px);
+            background: var(--glass); backdrop-filter: blur(20px);
+            border-right: 1px solid var(--border); padding: 2rem 0;
+            transition: left 0.3s ease; z-index: 999;
+            overflow-y: auto; /* Añadido para permitir el scroll en el sidebar */
+        }
+        .nav-menu { list-style: none; padding: 0 1rem; }
+        .nav-link {
+            display: flex; align-items: center; padding: 1rem;
+            color: var(--text2); text-decoration: none; border-radius: 12px;
+            transition: all 0.3s ease; margin-bottom: 0.5rem;
+        }
+        .nav-link:hover, .nav-link.active { background: var(--glass); color: var(--gold); transform: translateX(5px); }
+        .nav-link i { font-size: 1.2rem; margin-right: 1rem; width: 20px; }
+
+        /* Secciones generales */
+        .section {
+            min-height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 4rem 2rem; margin-top: 80px;
+        }
+        .section:first-of-type {
+            background: radial-gradient(circle at 30% 40%, rgba(123, 104, 238, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 60%, rgba(79, 172, 254, 0.3) 0%, transparent 50%);
+        }
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 6rem); font-weight: 700; margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--gold), var(--blue), var(--purple));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.3)); }
+            to { filter: drop-shadow(0 0 40px rgba(79, 172, 254, 0.5)); }
+        }
+        .hero-subtitle {
+            font-size: 1.2rem; color: var(--text2); margin-bottom: 2rem;
+            max-width: 600px; line-height: 1.6;
+        }
+        .cta-button {
+            background: linear-gradient(45deg, var(--gold), #ff6b35); color: white;
+            padding: 1rem 2.5rem; border: none; border-radius: 50px;
+            font-size: 1.1rem; font-weight: 600; cursor: pointer;
+            transition: all 0.3s ease; text-transform: uppercase;
+            letter-spacing: 1px; box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+            text-decoration: none; display: inline-block;
+        }
+        .cta-button:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4); }
+
+        /* Tarjetas de contenido */
+        .content-card {
+            background: var(--glass); backdrop-filter: blur(20px);
+            border: 1px solid var(--border); border-radius: 20px;
+            padding: 2rem; margin: 2rem auto; max-width: 800px;
+            opacity: 0; transform: translateY(30px); transition: all 0.6s ease;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+        }
+        .content-card.show { 
+            opacity: 1; transform: translateY(0); 
+            box-shadow: 0 12px 40px rgba(31, 38, 135, 0.3);
+        }
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(31, 38, 135, 0.4);
+        }
+        .content-card h2 { 
+            color: var(--gold); margin-bottom: 1rem; font-size: 1.5rem; 
+            position: relative; padding-bottom: 0.5rem;
+        }
+        .content-card h2::after {
+            content: ''; position: absolute; bottom: 0; left: 0;
+            width: 50px; height: 3px; 
+            background: linear-gradient(45deg, var(--gold), var(--blue));
+            border-radius: 2px;
+        }
+        .content-card p { 
+            line-height: 1.7; color: var(--text2); margin-bottom: 1rem; 
+            text-align: justify;
+        }
+
+        /* Modales */
+        .modal {
+            display: none; position: fixed; z-index: 2000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px);
+        }
+        .modal.show {
+            display: flex; align-items: center; justify-content: center; animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .modal-content {
+            background: var(--glass); backdrop-filter: blur(20px);
+            border: 1px solid var(--border); border-radius: 20px;
+            padding: 2rem; max-width: 90vw; max-height: 90vh;
+            overflow-y: auto; position: relative; animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from { transform: scale(0.9) translateY(-20px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .close-btn {
+            position: absolute; top: 1rem; right: 1.5rem;
+            background: none; border: none; font-size: 2rem;
+            color: var(--text); cursor: pointer; transition: all 0.3s ease;
+        }
+        .close-btn:hover { color: var(--gold); transform: scale(1.1); }
+
+        /* Grid de equipo */
+        .team-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem; margin-top: 2rem;
+        }
+        .team-card {
+            background: var(--glass); backdrop-filter: blur(10px);
+            border: 1px solid var(--border); border-radius: 15px;
+            padding: 2rem; text-align: center; transition: all 0.3s ease;
+        }
+        .team-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+        .team-avatar {
+            width: 120px; height: 120px; border-radius: 50%;
+            background: linear-gradient(45deg, var(--gold), var(--blue));
+            margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center;
+            font-size: 3rem; color: white; overflow: hidden; border: 3px solid var(--border);
+        }
+        .team-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+        .team-name { font-size: 1.3rem; font-weight: 600; color: var(--gold); margin-bottom: 0.5rem; }
+        .team-role { color: var(--text2); font-size: 0.9rem; margin-bottom: 1rem; }
+        .team-description {
+            color: var(--text2); font-size: 0.85rem; line-height: 1.5; text-align: left;
+            background: rgba(255, 255, 255, 0.05); padding: 1rem; border-radius: 10px;
+            border-left: 3px solid var(--gold);
+        }
+
+        /* Texto con gradiente */
+        .gradient-text {
+            background: linear-gradient(45deg, var(--gold), var(--blue));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        /* Línea de tiempo */
+        .timeline { position: relative; max-width: 800px; margin: 0 auto; padding: 2rem 0; }
+        .timeline::after {
+            content: ''; position: absolute; width: 3px;
+            background: linear-gradient(45deg, var(--gold), var(--blue));
+            top: 0; bottom: 0; left: 50%; margin-left: -1.5px;
+        }
+        .timeline-item { padding: 10px 40px; position: relative; background-color: inherit; width: 50%; }
+        .timeline-item::after {
+            content: ''; position: absolute; width: 20px; height: 20px;
+            right: -10px; background: var(--gold); border: 4px solid var(--bg);
+            top: 15px; border-radius: 50%; z-index: 1;
+        }
+        .timeline-item:nth-child(odd) { left: 0; }
+        .timeline-item:nth-child(even) { left: 50%; }
+        .timeline-item:nth-child(even)::after { left: -10px; }
+        .timeline-content {
+            padding: 20px 30px; background: var(--glass); position: relative;
+            border-radius: 15px; border: 1px solid var(--border); backdrop-filter: blur(10px);
+        }
+        .timeline-date { color: var(--gold); font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem; }
+
+        /* Grid de estadísticas */
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem; margin-top: 2rem;
+        }
+        .stat-card {
+            background: var(--glass); backdrop-filter: blur(10px);
+            border: 1px solid var(--border); border-radius: 15px;
+            padding: 2rem; text-align: center; transition: all 0.3s ease;
+        }
+        .stat-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+        .stat-number { font-size: 2.5rem; font-weight: 700; color: var(--gold); margin-bottom: 0.5rem; }
+        .stat-label { color: var(--text2); font-size: 0.9rem; }
+
+        /* Características de IA */
+        .ai-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* Tres columnas */
+            gap: 2rem;
+            margin-top: 2rem;
+            max-width: 1200px; /* Limitar el ancho para un mejor control */
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .ai-card {
+            background: var(--glass); backdrop-filter: blur(10px);
+            border: 1px solid var(--border); border-radius: 15px;
+            padding: 2rem; transition: all 0.3s ease;
+            display: flex; /* Usar flexbox para centrar contenido */
+            flex-direction: column;
+            align-items: center; /* Centrar horizontalmente */
+            justify-content: center; /* Centrar verticalmente */
+            text-align: center; /* Centrar texto */
+        }
+        .ai-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+        .ai-icon { font-size: 3rem; color: var(--gold); margin-bottom: 1rem; }
+        .ai-card h3 { margin-bottom: 0.5rem; color: var(--gold); font-size: 1.2rem; }
+        .ai-card p { font-size: 0.9rem; color: var(--text2); line-height: 1.5; }
+
+        /* Fases de desarrollo */
+        .development-phases {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem; margin-top: 2rem;
+        }
+        .phase-card {
+            background: var(--glass); backdrop-filter: blur(10px);
+            border: 1px solid var(--border); border-radius: 15px;
+            padding: 2rem; transition: all 0.3s ease;
+            position: relative; overflow: hidden;
+        }
+        .phase-card::before {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 4px; height: 100%; background: linear-gradient(45deg, var(--gold), var(--blue));
+        }
+        .phase-number {
+            position: absolute; top: 1rem; right: 1rem;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: var(--gold); color: var(--bg);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 1.2rem;
+        }
+
+        /* Entradas de bitácora */
+        .bitacora-entry {
+            background: var(--glass); backdrop-filter: blur(10px);
+            border: 1px solid var(--border); border-radius: 15px;
+            padding: 2rem; margin-bottom: 2rem; border-left: 4px solid var(--gold);
+        }
+        .bitacora-date { color: var(--gold); font-weight: 600; margin-bottom: 1rem; font-size: 1.1rem; }
+
+        /* Botones de autenticación */
+        .auth-button {
+            padding: 0.7rem 1.5rem; border: none; border-radius: 25px;
+            font-size: 0.9rem; font-weight: 600; cursor: pointer;
+            transition: all 0.3s ease; text-transform: uppercase;
+            letter-spacing: 0.5px; backdrop-filter: blur(10px);
+        }
+        .login-btn {
+            background: transparent; color: var(--text);
+            border: 2px solid var(--border);
+        }
+        .login-btn:hover {
+            background: var(--glass); transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        .register-btn {
+            background: linear-gradient(45deg, var(--gold), var(--blue));
+            color: white; border: 2px solid transparent;
+        }
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Formularios de autenticación */
+        .auth-form {
+            display: flex; flex-direction: column; gap: 1.5rem;
+        }
+        .form-group {
+            display: flex; flex-direction: column; gap: 0.5rem;
+        }
+        .form-group label {
+            color: var(--text); font-weight: 600; font-size: 0.9rem;
+        }
+        .form-group input {
+            padding: 0.8rem 1rem; border: 2px solid var(--border);
+            border-radius: 10px; background: var(--glass);
+            color: var(--text); font-size: 1rem;
+            backdrop-filter: blur(10px); transition: all 0.3s ease;
+        }
+        .form-group input:focus {
+            outline: none; border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+        }
+        .auth-submit-btn {
+            background: linear-gradient(45deg, var(--gold), var(--blue));
+            color: white; border: none; padding: 1rem;
+            border-radius: 10px; font-size: 1rem; font-weight: 600;
+            cursor: pointer; transition: all 0.3s ease;
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .auth-submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+        .auth-link {
+            color: var(--gold); text-decoration: none; font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .auth-link:hover {
+            color: var(--blue); text-decoration: underline;
+        }
+
+        /* Efectos de partículas y mejoras visuales */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: float 6s infinite linear;
+            opacity: 0.3;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Mejoras en las tarjetas */
+        .enhanced-card {
+            background: linear-gradient(135deg, var(--glass) 0%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 25px;
+            padding: 2.5rem;
+            margin: 2rem auto;
+            max-width: 900px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        
+        .enhanced-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .enhanced-card:hover::before {
+            left: 100%;
+        }
+        
+        .enhanced-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 80px rgba(31, 38, 135, 0.5);
+            border-color: var(--gold);
+        }
+        
+        /* Iconos mejorados */
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, var(--gold), var(--blue));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-icon:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.5);
+        }
+        
+        /* Texto con efectos mejorados */
+        .enhanced-text {
+            background: linear-gradient(45deg, var(--gold), var(--blue), var(--purple));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* Botones mejorados */
+        .enhanced-button {
+            background: linear-gradient(45deg, var(--gold), #ff6b35, var(--blue));
+            background-size: 200% 200%;
+            color: white;
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            box-shadow: 0 15px 35px rgba(255, 107, 53, 0.4);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+        
+        .enhanced-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .enhanced-button:hover::before {
+            left: 100%;
+        }
+        
+        .enhanced-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(255, 107, 53, 0.6);
+        }
+        
+        /* Sección hero mejorada */
+        .hero-enhanced {
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(123, 104, 238, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(79, 172, 254, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 215, 0, 0.2) 0%, transparent 50%);
+            position: relative;
+        }
+        
+        /* Mejoras en la navegación */
+        .nav-link-enhanced {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link-enhanced::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            transition: left 0.3s;
+        }
+        
+        .nav-link-enhanced:hover::before {
+            left: 100%;
+        }
+
+
+        /* Media queries para responsividad */
+        @media (max-width: 768px) {
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-item::before { left: 60px; border: medium solid var(--text); border-width: 10px 10px 10px 0; border-color: transparent var(--glass) transparent transparent; }
+            .timeline-item:nth-child(odd), .timeline-item:nth-child(even) { left: 0%; }
+            .timeline-item:nth-child(even)::after { left: 21px; }
+            .stats-grid, .ai-features, .development-phases { grid-template-columns: 1fr; }
+            .header { padding: 1rem; }
+            .hero-title { font-size: 3rem; }
+            .section { padding: 2rem 1rem; }
+            .content-card { margin: 1rem; padding: 1.5rem; }
+            .team-grid { grid-template-columns: 1fr; }
+            .modal-content { margin: 1rem; padding: 1.5rem; }
+            .auth-button { padding: 0.5rem 1rem; font-size: 0.8rem; }
+            .logo { font-size: 1.5rem; }
+        }
+        
+        @media (max-width: 1024px) {
+            .ai-features { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <header class="header">
+        <div class="logo">EMOTIFIT</div>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+
+        </div>
+    </header>
+
+    <nav class="nav-sidebar" id="navSidebar">
+        <ul class="nav-menu">
+            <li><a href="#inicio" class="nav-link active"><i class="fas fa-home"></i> Inicio</a></li>
+            <li><a href="#nosotros" class="nav-link"><i class="fas fa-users"></i> Nosotros</a></li>
+            <li><a href="#corporativo" class="nav-link"><i class="fas fa-building"></i> Corporativo</a></li>
+            <li><a href="#servicios" class="nav-link"><i class="fas fa-cogs"></i> Servicios</a></li>
+            <li><a href="#inteligencia-artificial" class="nav-link"><i class="fas fa-robot"></i> Inteligencia Artificial</a></li>
+            <li><a href="#tecnologia" class="nav-link"><i class="fas fa-microchip"></i> Tecnología</a></li>
+            <li><a href="#mundo3d" class="nav-link"><i class="fas fa-cube"></i> Mundo 3D</a></li>
+            <li><a href="#digitaltwin" class="nav-link"><i class="fas fa-clone"></i> Digital Twin</a></li>
+            <li><a href="#basedatos" class="nav-link"><i class="fas fa-database"></i> Base de Datos</a></li>
+            <li><a href="#dashboard" class="nav-link"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+            <li><a href="#cronograma" class="nav-link"><i class="fas fa-calendar-alt"></i> Cronograma</a></li>
+            <li><a href="#bitacoras" class="nav-link"><i class="fas fa-book"></i> Bitácoras</a></li>
+            <li><a href="#contacto" class="nav-link"><i class="fas fa-envelope"></i> Contacto</a></li>
+        </ul>
+    </nav>
+
+
+
+    <main style="margin-left: 250px;">
+        <section id="inicio" class="section hero-enhanced">
+            <h1 class="hero-title enhanced-text">EMOTIFIT</h1>
+            <p class="hero-subtitle">Revolucionando el monitoreo de salud con tecnología inteligente que cuida tu bienestar físico y mental</p>
+            <div class="enhanced-card show" id="emotifitContent">
+                <div class="feature-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h2>¿Qué es Emotifit?</h2>
+                <p>Una manilla inteligente que monitorea tus pulsaciones y evalúa tu estado físico y mental mediante preguntas personalizadas, ayudándote a mantener un bienestar integral.</p>
+                <h2>¿Por qué Emotifit?</h2>
+                <p>Innovamos las pulseras tradicionales para crear una experiencia única que te ayuda a cuidarte de manera integral, no solo físicamente sino también mentalmente, de forma saludable y productiva.</p>
+                <h2>¿Cómo funciona?</h2>
+                <p>Utilizamos tecnología avanzada de sensores y algoritmos de IA para analizar tus datos biométricos y proporcionarte insights personalizados sobre tu salud.</p>
+                <p class="gradient-text" style="font-style: italic; font-size: 1.2rem; margin-top: 2rem;">"Tu mundo, tu salud, cuida de ti"</p>
+            </div>
+        </section>
+
+        <section id="nosotros" class="section">
+            <h1>Nuestro Equipo</h1>
+            <p class="hero-subtitle">Conoce al equipo apasionado detrás de la revolución en el cuidado de la salud digital</p>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar"><img src="Danna.jpg.jpeg" alt="Danna Sofia"></div>
+                    <div class="team-name">Danna Sofia</div>
+                    <div class="team-role">Líder del Proyecto - Diseño y Creatividad</div>
+                    <div class="team-description">Encargada de la parte creativa y del diseño de este proyecto, con su gran habilidad de diseño podrá lograr un gran resultado. Danna, también líder de este grupo, podrá liderar con responsabilidad, paciencia y amor este proyecto logrando así un gran resultado de trabajo en equipo.</div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar"><img src="Maycol.jpg.jpeg" alt="Maycol"></div>
+                    <div class="team-name">Maycol</div>
+                    <div class="team-role">Co-líder del Proyecto - Programación</div>
+                    <div class="team-description">Encargado de la programación, con su gran habilidad podrá lograr una buena organización en cada uno de los programas que llevaremos a cabo. Maycol, con su capacidad hábil de hacer una excelente programación, permitirá llevar a cabo un excelente trabajo con su responsabilidad, compromiso e inteligencia.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="corporativo" class="section">
+            <h1>Información Corporativa</h1>
+            <p class="hero-subtitle">Conoce más sobre nuestra empresa y compromiso con la innovación en salud digital</p>
+            <div class="content-card show">
+                <h2>Nuestra Misión</h2>
+                <p>Democratizar el acceso a tecnología de salud avanzada, proporcionando herramientas inteligentes que empoderan a las personas para tomar control de su bienestar físico y mental.</p>
+                <h2>Nuestra Visión</h2>
+                <p>Ser la plataforma líder mundial en monitoreo integral de salud, transformando la manera en que las personas comprenden y mejoran su bienestar a través de la tecnología.</p>
+                <h2>Valores Corporativos</h2>
+                <p><strong>Innovación:</strong> Desarrollamos soluciones tecnológicas de vanguardia que marcan la diferencia.</p>
+                <p><strong>Transparencia:</strong> Mantenemos comunicación clara y honesta con nuestros usuarios sobre el uso de sus datos.</p>
+                <p><strong>Privacidad:</strong> Protegemos la información personal con los más altos estándares de seguridad.</p>
+                <p><strong>Accesibilidad:</strong> Creamos tecnología que sea fácil de usar para personas de todas las edades y niveles técnicos.</p>
+            </div>
+        </section>
+
+        <section id="servicios" class="section">
+            <h1>Nuestros Servicios</h1>
+            <p class="hero-subtitle">Soluciones integrales para el monitoreo y cuidado de tu salud</p>
+            <div class="ai-features">
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-heartbeat"></i></div>
+                    <h3>Monitoreo en Tiempo Real</h3>
+                    <p>Seguimiento continuo de tus signos vitales y patrones de actividad física.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Análisis de Bienestar Mental</h3>
+                    <p>Evaluación personalizada de tu estado emocional y recomendaciones para mejorar tu salud mental.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-chart-pie"></i></div>
+                    <h3>Dashboard Interactivo</h3>
+                    <p>Visualización intuitiva de todos tus datos de salud con insights accionables.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-bell"></i></div>
+                    <h3>Alertas Inteligentes</h3>
+                    <p>Notificaciones personalizadas para mantener tus hábitos saludables y detectar anomalías.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="inteligencia-artificial" class="section">
+            <h1>Inteligencia Artificial</h1>
+            <p class="hero-subtitle">Algoritmos avanzados que aprenden de ti para ofrecerte la mejor experiencia de salud personalizada</p>
+            <div class="ai-features">
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Machine Learning Adaptativo</h3>
+                    <p>Nuestros algoritmos aprenden continuamente de tus patrones de salud para mejorar las predicciones y recomendaciones personalizadas.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-heart"></i></div>
+                    <h3>Análisis Predictivo de Salud</h3>
+                    <p>Detectamos anomalías antes de que se conviertan en problemas, utilizando análisis de tendencias y detección temprana de patrones irregulares.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-comments"></i></div>
+                    <h3>Procesamiento de Lenguaje Natural</h3>
+                    <p>Interactúa con tu asistente de salud mediante conversaciones naturales para obtener insights y recomendaciones personalizadas.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Optimización Automática</h3>
+                    <p>El sistema se ajusta automáticamente para optimizar tu experiencia basándose en tus preferencias y resultados de salud.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Detección de Anomalías</h3>
+                    <p>Algoritmos de deep learning identifican patrones inusuales en tus datos vitales para alertarte sobre posibles problemas de salud.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-user-cog"></i></div>
+                    <h3>Personalización Inteligente</h3>
+                    <p>Cada recomendación se adapta específicamente a tu perfil único, considerando tu historial médico, preferencias y objetivos de salud.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tecnologia" class="section">
+            <h1>Tecnología Avanzada</h1>
+            <p class="hero-subtitle">Impulsado por las últimas innovaciones en IoT, IA y análisis de datos</p>
+            <div class="ai-features">
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-microchip"></i></div>
+                    <h3>Sensores de Última Generación</h3>
+                    <p>Monitores de frecuencia cardíaca, acelerómetros y sensores de temperatura corporal de precisión médica.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-robot"></i></div>
+                    <h3>Inteligencia Artificial</h3>
+                    <p>Algoritmos de machine learning que aprenden de tus patrones para ofrecer recomendaciones personalizadas.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-wifi"></i></div>
+                    <h3>Conectividad IoT</h3>
+                    <p>Sincronización automática con dispositivos móviles y plataformas de salud digital.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-clone"></i></div>
+                    <h3>Gemelo Digital</h3>
+                    <p>Recreación virtual de tu perfil de salud para simulaciones y predicciones precisas.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="mundo3d" class="section">
+            <h1>Mundo 3D</h1>
+            <p class="hero-subtitle">Experimenta una interfaz tridimensional inmersiva para visualizar tu salud</p>
+            <div class="ai-features">
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-cube"></i></div>
+                    <h3>Visualización Inmersiva</h3>
+                    <p>Explora tus datos de salud en un entorno 3D interactivo que hace que la comprensión de tu bienestar sea más intuitiva y atractiva.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-user-md"></i></div>
+                    <h3>Modelos Anatómicos 3D</h3>
+                    <p>Visualiza el impacto de tu actividad física en modelos tridimensionales de tu cuerpo, permitiendo una comprensión más profunda de tu salud.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-eye"></i></div>
+                    <h3>Realidad Aumentada</h3>
+                    <p>Integración con tecnologías AR para superponer información de salud en tiempo real sobre tu entorno físico.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-gamepad"></i></div>
+                    <h3>Gamificación de la Salud</h3>
+                    <p>Transforma el cuidado de tu salud en una experiencia de juego inmersiva con logros, desafíos y recompensas en 3D.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="digitaltwin" class="section">
+            <h1>Digital Twin</h1>
+            <p class="hero-subtitle">Tu gemelo digital personalizado para predicciones y simulaciones de salud</p>
+            <div class="ai-features">
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-clone"></i></div>
+                    <h3>Replica Digital Precisa</h3>
+                    <p>Creamos una representación digital exacta de tu perfil de salud utilizando todos tus datos biométricos y patrones de comportamiento.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-crystal-ball"></i></div>
+                    <h3>Simulaciones Predictivas</h3>
+                    <p>Nuestro gemelo digital simula diferentes escenarios para predecir cómo los cambios en tu estilo de vida afectarán tu salud futura.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Análisis de Tendencias</h3>
+                    <p>Identifica patrones ocultos en tus datos de salud y recibe alertas tempranas sobre posibles problemas de salud.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-cogs"></i></div>
+                    <h3>Optimización Personalizada</h3>
+                    <p>Utiliza simulaciones avanzadas para encontrar la rutina de ejercicio, dieta y descanso perfecta para tu cuerpo único.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="basedatos" class="section">
+
+            <iframe 
+            src="https://docs.google.com/spreadsheets/d/1d8x9Qdt4hbBF2B27wMC8i07TYLKbqnRgtQBg3h_uehw/edit?usp=sharing"
+            width="100%" 
+            height="600"
+            frameborder="0">
+        </iframe> 
+                    </div>
+                </div>
+                <p><strong>Formatos soportados:</strong> Google Sheets, CSV, Excel</p>
+                <p><strong>Seguridad:</strong> Todos los datos se encriptan y se procesan de forma segura siguiendo estándares médicos.</p>
+            </div>
+        </section>
+
+        <section id="dashboard" class="section">
+            <h1>Dashboard</h1>
+            <p class="hero-subtitle">Visualiza y analiza todos tus datos de salud en un panel interactivo</p>
+            <div class="ai-features">
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-chart-pie"></i></div>
+                    <h3>Visualización Integral</h3>
+                    <p>Accede a gráficos interactivos y tablas detalladas que muestran todos tus indicadores de salud en un solo lugar.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-user-chart"></i></div>
+                    <h3>Análisis Personalizado</h3>
+                    <p>Obtén insights basados en tus datos históricos y comparativas con estándares de salud.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-file-alt"></i></div>
+                    <h3>Reportes Automáticos</h3>
+                    <p>Genera reportes detallados que puedes compartir con tu médico o entrenador personal.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-sliders-h"></i></div>
+                    <h3>Control Total</h3>
+                    <p>Configura alertas personalizadas y establece metas de salud con seguimiento en tiempo real.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="cronograma" class="section">
+            <h1>Cronograma del Proyecto</h1>
+            <iframe 
+    src="https://docs.google.com/spreadsheets/d/1OP4NqMF3lbgUg3iurRwKkXN0M9W5UwqVVEQgzYY0M54/edit?usp=sharing"
+    width="100%" 
+    height="600"
+    frameborder="0">
+</iframe>
+        </section>
+
+        <section id="bitacoras" class="section">
+            <h1>Bitácoras de Desarrollo</h1>
+            <p class="hero-subtitle">Registro detallado del progreso y decisiones técnicas en el desarrollo de EmotiFit</p>
+            
+            <div class="bitacora-entry">
+                <div class="bitacora-date">22 de Abril 2025</div>
+                <h3>Inicio del Proyecto EmotiFit</h3>
+                <p>Empezamos a realizar la página, a agregarle los botones, las informaciones registro de actividades que íbamos realizando y la que nos faltaba, el planificador de proyectos desde el día que iniciamos e íbamos.</p>
+                <p><strong>Actividades realizadas:</strong> Creación de la estructura base de la página web, implementación de botones principales, configuración del sistema de navegación.</p>
+                <p><strong>Próximos pasos:</strong> Desarrollo del dashboard y integración de sensores.</p>
+            </div>
+
+            <div class="bitacora-entry">
+                <div class="bitacora-date">29 de Abril 2025</div>
+                <h3>Desarrollo del Dashboard y Sensores</h3>
+                <p>Hicimos el dashboard de nuestro proyecto el cual tiene gráficas, imágenes, texto, empezamos a ensayar con un termómetro de temperatura para que nos diera el resultado de estrés: alto, bajo, normal, que los mandara a Google Sheets los resultados del estrés.</p>
+                <p><strong>Logros:</strong> Dashboard funcional con visualizaciones, integración inicial con Google Sheets, primeras pruebas de sensores de temperatura.</p>
+                <p><strong>Desafíos:</strong> Calibración de sensores para medición precisa de estrés.</p>
+            </div>
+
+            <div class="bitacora-entry">
+                <div class="bitacora-date">6 de Mayo 2025</div>
+                <h3>Desarrollo de la App y Modelo 3D</h3>
+                <p>En este día empezamos a trabajar en la app del proyecto e hicimos el modelo 3D.</p>
+                <p><strong>Actividades realizadas:</strong> Diseño de la aplicación móvil, creación del modelo 3D del dispositivo wearable.</p>
+                <p><strong>Tecnologías utilizadas:</strong> Modelado 3D, desarrollo de aplicación móvil nativa.</p>
+            </div>
+
+            <div class="bitacora-entry">
+                <div class="bitacora-date">13 de Mayo 2025</div>
+                <h3>Trabajo con Sensores y Programación</h3>
+                <p>En este día empezamos a trabajar con el sensor del proyecto, llenamos cronograma, pusimos los pines del sensor (lo soldamos), empezamos a programarlo para que pueda dar los resultados de las pulsaciones que depara saber el estrés.</p>
+                <p><strong>Actividades técnicas:</strong> Soldadura de componentes, programación de microcontroladores, desarrollo de algoritmos de detección de estrés.</p>
+                <p><strong>Progreso:</strong> Sensor funcional para medición de pulsaciones cardíacas.</p>
+            </div>
+
+            <div class="bitacora-entry">
+                <div class="bitacora-date">18 de Mayo 2025</div>
+                <h3>Mejoras en la Página Web</h3>
+                <p>Seguimos trabajando en la página del proyecto tanto del diseño como de meterle la información.</p>
+                <p><strong>Mejoras implementadas:</strong> Optimización del diseño visual, adición de contenido informativo, mejora de la experiencia de usuario.</p>
+            </div>
+
+            <div class="bitacora-entry">
+                <div class="bitacora-date">22 de Mayo 2025</div>
+                <h3>Integración de Información</h3>
+                <p>En este día trabajamos en meterle la información a la página.</p>
+                <p><strong>Contenido agregado:</strong> Información corporativa, detalles técnicos, documentación del proyecto.</p>
+            </div>
+
+            <div class="bitacora-entry">
+                <div class="bitacora-date">24 de Mayo 2025</div>
+                <h3>Actualización del Cronograma</h3>
+                <p>En este día nos encargamos de ir llenando el cronograma con las actividades que se estaban y están realizando.</p>
+                <p><strong>Gestión de proyecto:</strong> Actualización de timeline, seguimiento de hitos, planificación de próximas fases.</p>
+            </div>
+
+            <div class="bitacora-entry">
+                <div class="bitacora-date">27 de Mayo 2025</div>
+                <h3>Registro de Estrés y Base de Datos</h3>
+                <p>Este día hicimos un registro del nivel de estrés, meter información a la página y terminar su diseño, también trabajamos en la base de datos y publicar la página y que también mande a Google Sheets.</p>
+                <p><strong>Logros:</strong> Sistema de registro de estrés operativo, base de datos configurada, integración completa con Google Sheets.</p>
+                <p><strong>Estado:</strong> Página web lista para publicación.</p>
+            </div>
+
+            <div class="bitacora-entry">
+                <div class="bitacora-date">28 de Mayo 2025</div>
+                <h3>Actualización de la Plataforma Web</h3>
+                <p>Se implementaron las nuevas secciones corporativas y se optimizó la interfaz de usuario. Se agregaron secciones de Inteligencia Artificial, Cronograma, Bitácoras y Desarrollo para mejorar la transparencia del proyecto.</p>
+                <p><strong>Logros:</strong> Interfaz más completa, mejor navegación, información corporativa detallada.</p>
+                <p><strong>Próximos pasos:</strong> Integración con APIs de terceros y optimización móvil.</p>
+            </div>
+
+            <div class="bitacora-entry">
+                <div class="bitacora-date">3 de Junio 2025</div>
+                <h3>Complementación y Modelo 3D</h3>
+                <p>En este día empezamos a complementar lo que nos faltaba de la página web, añadiendo cada actividad a su respectivo botón, empezamos a imprimir el modelo 3D.</p>
+                <p><strong>Actividades:</strong> Finalización de funcionalidades web, impresión 3D del prototipo físico, organización de contenido por secciones.</p>
+            </div>
+
+            <div class="bitacora-entry">
+                <div class="bitacora-date">9 de Junio 2025</div>
+                <h3>Mejoras de Interfaz</h3>
+                <p>En este día nos encargamos solamente de la página, de agregar botones, información, logo.</p>
+                <p><strong>Mejoras de UI/UX:</strong> Nuevos botones interactivos, logo corporativo, información adicional de la empresa.</p>
+            </div>
+
+            <div class="bitacora-entry">
+                <div class="bitacora-date">10 de Junio 2025</div>
+                <h3>Desarrollo Físico del Proyecto</h3>
+                <p>Este día trabajamos en la parte física del proyecto, es decir del código, de que diera y mandara los resultados, trabajamos con resistencia, protoboard, cables macho hembra y hembra hembra, con Arduino 1, con este ensayo no pudimos obtener datos.</p>
+                <p><strong>Componentes utilizados:</strong> Arduino Uno, resistencias, protoboard, cables de conexión.</p>
+                <p><strong>Desafíos:</strong> Problemas en la obtención de datos del sensor, necesidad de revisar conexiones.</p>
+            </div>
+
+            <div class="bitacora-entry">
+                <div class="bitacora-date">12 de Junio 2025</div>
+                <h3>Integración con Google Sheets y Primera App</h3>
+                <p>En este día trabajamos en que nos dé los resultados con el sensor y que llegara a Google Sheets y empezar a hacer la primera aplicación de nuestro proyecto.</p>
+                <p><strong>Logros:</strong> Conexión exitosa sensor-Google Sheets, inicio del desarrollo de la aplicación móvil.</p>
+                <p><strong>Tecnologías:</strong> APIs de Google Sheets, desarrollo de aplicación nativa.</p>
+            </div>
+
+            <div class="bitacora-entry">
+                <div class="bitacora-date">6 de Julio 2025</div>
+                <h3>Lanzamiento de CalmaApp</h3>
+                <p>Logramos hacer la aplicación llamada: CalmaApp, la hicimos con AppInventor con bloques, textos y demás.</p>
+                <p><strong>Aplicación desarrollada:</strong> CalmaApp - aplicación móvil para monitoreo de estrés.</p>
+                <p><strong>Herramientas:</strong> MIT App Inventor, programación visual por bloques.</p>
+                <p><strong>Funcionalidades:</strong> Interfaz de usuario intuitiva, conexión con sensores, visualización de datos.</p>
+            </div>
+
+            <div class="bitacora-entry">
+                <div class="bitacora-date">8 de Julio 2025</div>
+                <h3>Desarrollo del Sistema RGB</h3>
+                <p>En este día empezamos a trabajar con el RGB que alumbrará según como tenía el ritmo cardíaco la persona y que a su vez mandara los resultados.</p>
+                <p><strong>Funcionalidad RGB:</strong> Sistema de alertas visuales basado en ritmo cardíaco.</p>
+                <p><strong>Colores implementados:</strong> Verde (normal), amarillo (moderado), rojo (alto estrés).</p>
+            </div>
+
+            <div class="bitacora-entry">
+                <div class="bitacora-date">9 de Julio 2025</div>
+                <h3>Finalización del Sistema de Alertas</h3>
+                <p>Seguimos trabajando en lo mismo del RGB pero en esta vez ya nos manda los resultados y emitía la alerta de estrés o no estrés.</p>
+                <p><strong>Sistema completado:</strong> Alertas RGB funcionales, transmisión de datos en tiempo real.</p>
+                <p><strong>Logros:</strong> Sistema integral de monitoreo con alertas visuales y notificaciones automáticas.</p>
+                <p><strong>Estado del proyecto:</strong> Prototipo funcional completo con todas las características principales implementadas.</p>
+            </div>
+
+            <div class="bitacora-entry">
+                <div class="bitacora-date">15 de Julio 2025</div>
+                <h3>Avances en la Página del Proyecto y Exposición a Asesores</h3>
+                <p>En este día 15-07-2025: trabajamos en la página del proyecto ya que nos faltaba algunas cosas por quitar y agregar, luego vinieron unos asesores a los cuales les expusimos nuestro proyecto, nos dijeron que es muy bueno, y que le cambiáramos algunas cosas a la página y que el modelo fuera más para el pie que para la mano ya que nos explicaron que una persona con estrés se toca mucho las manos entonces podría dañar algún cable.</p>
+                <p><strong>Feedback de asesores:</strong> Proyecto bien valorado, sugerencias de mejora en la interfaz web.</p>
+                <p><strong>Cambio importante:</strong> Rediseño del dispositivo para uso en el pie en lugar de la mano por razones de seguridad y usabilidad.</p>
+            </div>
+
+            <div class="bitacora-entry">
+                <div class="bitacora-date">21 de Julio 2025</div>
+                <h3>Correcciones y Mejoras Finales</h3>
+                <p>En este día 21-07-2025: corregimos lo que nos dijeron los asesores y mejoramos la página, también le agregamos un botón de iniciar sesión y registrarse.</p>
+                <p><strong>Implementaciones:</strong> Correcciones basadas en feedback de asesores, mejoras en la interfaz web.</p>
+                <p><strong>Nuevas funcionalidades:</strong> Sistema de autenticación con botones de inicio de sesión y registro de usuarios.</p>
+                <p><strong>Estado actual:</strong> Página web completamente funcional con sistema de usuarios integrado.</p>
+            </div>
+
+
+        </section>
+
+        <section id="desarrollo" class="section">
+            <h1>Proceso de Desarrollo</h1>
+            <p class="hero-subtitle">Metodología ágil y tecnologías de vanguardia para crear la mejor experiencia de salud digital</p>
+            <div class="development-phases">
+                <div class="phase-card"><div class="phase-number">1</div><h3>Análisis y Planificación</h3><p>Definición de requerimientos, análisis de mercado y planificación técnica del proyecto EmotiFit.</p><p><strong>Herramientas:</strong> Jira, Confluence, Figma</p><p><strong>Duración:</strong> 4 semanas</p></div>
+                <div class="phase-card"><div class="phase-number">2</div><h3>Diseño UX/UI</h3><p>Creación de wireframes, prototipos interactivos y diseño de la experiencia de usuario completa.</p><p><strong>Herramientas:</strong> Figma, Adobe XD, InVision</p><p><strong>Duración:</strong> 6 semanas</p></div>
+                <div class="phase-card"><div class="phase-number">3</div><h3>Desarrollo Frontend</h3><p>Implementación de interfaces de usuario responsive utilizando tecnologías web modernas.</p><p><strong>Tecnologías:</strong> React, TypeScript, Tailwind CSS</p><p><strong>Estado:</strong> 90% completado</p></div>
+                <div class="phase-card"><div class="phase-number">4</div><h3>Desarrollo Backend</h3><p>Construcción de APIs RESTful, base de datos y servicios de inteligencia artificial.</p><p><strong>Tecnologías:</strong> Node.js, Python, PostgreSQL, TensorFlow</p><p><strong>Estado:</strong> 85% completado</p></div>
+                <div class="phase-card"><div class="phase-number">5</div><h3>Desarrollo IoT</h3><p>Programación del firmware del dispositivo wearable y protocolos de comunicación.</p><p><strong>Tecnologías:</strong> Arduino, C++, Bluetooth 5.0, LoRaWAN</p><p><strong>Estado:</strong> 70% completado</p></div>
+                <div class="phase-card"><div class="phase-number">6</div><h3>Inteligencia Artificial</h3><p>Desarrollo y entrenamiento de modelos de machine learning para análisis de salud.</p><p><strong>Tecnologías:</strong> TensorFlow, PyTorch, scikit-learn</p><p><strong>Estado:</strong> 80% completado</p></div>
+                <div class="phase-card"><div class="phase-number">7</div><h3>Testing y QA</h3><p>Pruebas exhaustivas de funcionalidad, rendimiento y seguridad en todos los componentes.</p><p><strong>Herramientas:</strong> Jest, Cypress, Postman, JMeter</p><p><strong>Estado:</strong> En progreso</p></div>
+                <div class="phase-card"><div class="phase-number">8</div><h3>Despliegue y Monitoreo</h3><p>Implementación en producción con monitoreo continuo y sistemas de alerta.</p><p><strong>Tecnologías:</strong> Docker, Kubernetes, AWS, New Relic</p><p><strong>Estado:</strong> Planificado</p></div>
+            </div>
+            <div class="content-card show" style="margin-top: 3rem;">
+                <h2>Metodología de Desarrollo</h2>
+                <p>Utilizamos metodología Agile con sprints de 2 semanas, permitiendo iteraciones rápidas y feedback continuo. Nuestro equipo trabaja con principios DevOps para garantizar entregas de calidad.</p>
+                <h2>Tecnologías Principales</h2>
+                <p><strong>Frontend:</strong> React, TypeScript, Tailwind CSS, Three.js para visualizaciones 3D</p>
+                <p><strong>Backend:</strong> Node.js, Express, Python FastAPI para servicios de IA</p>
+                <p><strong>Base de Datos:</strong> PostgreSQL, Redis para caché, InfluxDB para datos de series temporales</p>
+                <p><strong>IA/ML:</strong> TensorFlow, PyTorch, scikit-learn, OpenAI GPT para procesamiento de lenguaje natural</p>
+                <p><strong>IoT:</strong> Arduino, ESP32, sensores biomédicos certificados</p>
+                <p><strong>Cloud:</strong> AWS, Docker, Kubernetes para escalabilidad</p>
+                <h2>Métricas de Desarrollo</h2>
+                <p>📊 <strong>Cobertura de código:</strong> 85%+</p>
+                <p>⚡ <strong>Tiempo de respuesta API:</strong> <100ms</p>
+                <p>🔄 <strong>Frecuencia de despliegue:</strong> 2x por semana</p>
+                <p>🐛 <strong>Tiempo medio de resolución de bugs:</strong> <24 horas</p>
+            </div>
+        </section>
+
+        <section id="contacto" class="section">
+            <h1>Contacto</h1>
+            <p class="hero-subtitle">¿Listo para transformar tu cuidado de salud? Contáctanos</p>
+
+            <div class="content-card show">
+                <h2>Información de Contacto</h2>
+                <p><i class="fas fa-envelope"></i> contacto@emotifit.com</p>
+                <p><i class="fas fa-phone"></i> +57 (4) 123-4567</p>
+                <p><i class="fas fa-map-marker-alt"></i> Medellín, Antioquia, Colombia</p>
+            </div>
+        </section>
+    </main>
+
+
+
+    <!-- Modal de Login -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <button class="close-btn" onclick="closeLoginModal()">&times;</button>
+            <h2 style="text-align: center; margin-bottom: 2rem;" class="gradient-text">Iniciar Sesión</h2>
+            <form class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail">Correo Electrónico</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Contraseña</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="auth-submit-btn">Iniciar Sesión</button>
+                <p style="text-align: center; margin-top: 1rem; color: var(--text2);">
+                    ¿No tienes cuenta? <a href="#" onclick="switchToRegister()" class="auth-link">Regístrate aquí</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Registro -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <button class="close-btn" onclick="closeRegisterModal()">&times;</button>
+            <h2 style="text-align: center; margin-bottom: 2rem;" class="gradient-text">Registrarse</h2>
+            <form class="auth-form">
+                <div class="form-group">
+                    <label for="registerName">Nombre Completo</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Correo Electrónico</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Contraseña</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirmar Contraseña</label>
+                    <input type="password" id="confirmPassword" required>
+                </div>
+                <button type="submit" class="auth-submit-btn">Registrarse</button>
+                <p style="text-align: center; margin-top: 1rem; color: var(--text2);">
+                    ¿Ya tienes cuenta? <a href="#" onclick="switchToLogin()" class="auth-link">Inicia sesión aquí</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+
+
+    <script>
+        let navOpen = false;
+        let theme = 'dark';
+        const sections = document.querySelectorAll('main section'); // Todas las secciones
+        const navSidebar = document.getElementById('navSidebar');
+
+        // Función para abrir/cerrar la barra de navegación lateral
+        function toggleNavSidebar() {
+            // navOpen = !navOpen;
+            // navSidebar.classList.toggle("open", navOpen);
+        }
+
+        // Función para resaltar el enlace activo de la barra lateral al hacer scroll
+        function highlightNavLink() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100; // Ajuste para el header fijo
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.href.includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', highlightNavLink);
+        window.addEventListener('load', highlightNavLink);
+
+        // Cerrar la barra lateral al hacer clic en un enlace
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                // La barra lateral permanece siempre visible
+            });
+        });
+
+
+        // Función para mostrar/ocultar contenido de tarjetas
+        function showContent(id) {
+            document.getElementById(id).classList.toggle('show');
+        }
+
+
+
+        // Funciones para modales de autenticación
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+        function showRegisterModal() {
+            document.getElementById('registerModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeRegisterModal() {
+            document.getElementById('registerModal').classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+        function switchToRegister() {
+            closeLoginModal();
+            showRegisterModal();
+        }
+        function switchToLogin() {
+            closeRegisterModal();
+            showLoginModal();
+        }
+
+
+
+        // Cierre de modal/nav al hacer clic fuera o con tecla Escape
+        window.addEventListener('click', function(e) {
+            const teamModal = document.getElementById('teamModal');
+            const loginModal = document.getElementById('loginModal');
+            const registerModal = document.getElementById('registerModal');
+
+            if (e.target === teamModal) closeTeamModal();
+            if (e.target === loginModal) closeLoginModal();
+            if (e.target === registerModal) closeRegisterModal();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (document.getElementById('teamModal').classList.contains('show')) closeTeamModal();
+                if (document.getElementById('loginModal').classList.contains('show')) closeLoginModal();
+                if (document.getElementById('registerModal').classList.contains('show')) closeRegisterModal();
+            }
+        });
+
+        // Animación de tarjetas al hacer scroll
+        let ticking = false;
+        function animateCards() {
+            document.querySelectorAll('.content-card:not(.show)').forEach(card => {
+                if (card.getBoundingClientRect().top < window.innerHeight * 0.8) {
+                    card.classList.add('show');
+                }
+            });
+            ticking = false;
+        }
+
+        function requestTick() {
+            if (!ticking) {
+                requestAnimationFrame(animateCards);
+                ticking = true;
+            }
+        }
+
+        window.addEventListener('scroll', requestTick);
+        window.addEventListener('load', animateCards); // Animar tarjetas al cargar la página
+
+        // Generar partículas flotantes
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Inicializar partículas al cargar la página
+        window.addEventListener('load', createParticles);
+
+
+    </script>
+</body>
+</html>
+            
+

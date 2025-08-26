@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotifit - Plataforma Empresarial Premium</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Importar fuente Poppins */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        /* Variables CSS para colores y sombras */
+        :root {
+            --bg: #0f0f23; --bg2: #1a1a2e; --text: #ffffff; --text2: #b8c5d6;
+            --gold: #ffd700; --blue: #4facfe; --purple: #7b68ee; --green: #00ff88; --red: #ff4757;
+            --glass: rgba(255, 255, 255, 0.1); --border: rgba(255, 255, 255, 0.2);
+            --shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            --success: #28a745; --warning: #ffc107; --danger: #dc3545; --info: #17a2b8;
+        }
+
+        /* Estilos globales */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;                      
+            background: linear-gradient(135deg, var(--bg) 0%, var(--bg2) 100%);
+            color: var(--text); scroll-behavior: smooth;
+        }
+
+        /* Header */
+        .header {
+            position: fixed; top: 0; left: 0; right: 0;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(15, 15, 35, 0.95); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border); z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        .logo {
+            font-size: 1.8rem; font-weight: 700;
+            background: linear-gradient(45deg, var(--gold), var(--blue));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            cursor: pointer; transition: all 0.3s ease;
+        }
+        .logo:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.3));
+        }
+        .btn-icon {
+            background: var(--glass); border: 1px solid var(--border); border-radius: 50%;
+            width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;
+            color: var(--text); cursor: pointer; transition: all 0.3s ease;
+            backdrop-filter: blur(10px); margin-left: 1rem;
+        }
+        .btn-icon:hover { transform: translateY(-2px); box-shadow: var(--shadow); color: var(--gold); }
+
+        /* Sidebar de navegación */
+        .nav-sidebar {
+            position: fixed; top: 80px; left: 0;
+            width: 250px; height: calc(100vh - 80px);
+            background: var(--glass); backdrop-filter: blur(20px);
+            border-right: 1px solid var(--border); padding: 2rem 0;
+            transition: left 0.3s ease; z-index: 999;
+            overflow-y: auto;
+        }
+        .nav-menu { list-style: none; padding: 0 1rem; }
+        .nav-link {
+            display: flex; align-items: center; padding: 1rem;
+            color: var(--text2); text-decoration: none; border-radius: 12px;
+            transition: all 0.3s ease; margin-bottom: 0.5rem;
+        }
+        .nav-link:hover, .nav-link.active { background: var(--glass); color: var(--gold); transform: translateX(5px); }
+        .nav-link i { font-size: 1.2rem; margin-right: 1rem; width: 20px; }
+
+        /* Secciones generales */
+        .section {
+            min-height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 4rem 2rem; margin-top: 80px;
+        }
+        .section:first-of-type {
+            background: radial-gradient(circle at 30% 40%, rgba(123, 104, 238, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 60%, rgba(79, 172, 254, 0.3) 0%, transparent 50%);
+        }
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 6rem); font-weight: 700; margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--gold), var(--blue), var(--purple));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.3)); }
+            to { filter: drop-shadow(0 0 40px rgba(79, 172, 254, 0.5)); }
+        }
+        .hero-subtitle {
+            font-size: 1.2rem; color: var(--text2); margin-bottom: 2rem;
+            max-width: 600px; line-height: 1.6;
+        }
+        .cta-button {
+            background: linear-gradient(45deg, var(--gold), #ff6b35); color: white;
+            padding: 1rem 2.5rem; border: none; border-radius: 50px;
+            font-size: 1.1rem; font-weight: 600; cursor: pointer;
+            transition: all 0.3s ease; text-transform: uppercase;
+            letter-spacing: 1px; box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+            text-decoration: none; display: inline-block;
+        }
+        .cta-button:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4); }
+
+        /* Tarjetas de contenido */
+        .content-card {
+            background: var(--glass); backdrop-filter: blur(20px);
+            border: 1px solid var(--border); border-radius: 20px;
+            padding: 2rem; margin: 2rem auto; max-width: 800px;
+            opacity: 0; transform: translateY(30px); transition: all 0.6s ease;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+        }
+        .content-card.show { 
+            opacity: 1; transform: translateY(0); 
+            box-shadow: 0 12px 40px rgba(31, 38, 135, 0.3);
+        }
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(31, 38, 135, 0.4);
+        }
+        .content-card h2 { 
+            color: var(--gold); margin-bottom: 1rem; font-size: 1.5rem; 
+            position: relative; padding-bottom: 0.5rem;
+        }
+        .content-card h2::after {
+            content: ''; position: absolute; bottom: 0; left: 0;
+            width: 50px; height: 3px; 
+            background: linear-gradient(45deg, var(--gold), var(--blue));
+            border-radius: 2px;
+        }
+        .content-card p { 
+            line-height: 1.7; color: var(--text2); margin-bottom: 1rem; 
+            text-align: justify;
+        }
+
+        /* Modales */
+        .modal {
+            display: none; position: fixed; z-index: 2000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px);
+        }
+        .modal.show {
+            display: flex; align-items: center; justify-content: center; animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .modal-content {
+            background: var(--glass); backdrop-filter: blur(20px);
+            border: 1px solid var(--border); border-radius: 20px;
+            padding: 2rem; max-width: 90vw; max-height: 90vh;
+            overflow-y: auto; position: relative; animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from { transform: scale(0.9) translateY(-20px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .close-btn {
+            position: absolute; top: 1rem; right: 1.5rem;
+            background: none; border: none; font-size: 2rem;
+            color: var(--text); cursor: pointer; transition: all 0.3s ease;
+        }
+        .close-btn:hover { color: var(--gold); transform: scale(1.1); }
+
+        /* Grid de equipo */
+        .team-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem; margin-top: 2rem;
+        }
+        .team-card {
+            background: var(--glass); backdrop-filter: blur(10px);
+            border: 1px solid var(--border); border-radius: 15px;
+            padding: 2rem; text-align: center; transition: all 0.3s ease;
+        }
+        .team-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+        .team-avatar {
+            width: 120px; height: 120px; border-radius: 50%;
+            background: linear-gradient(45deg, var(--gold), var(--blue));
+            margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center;
+            font-size: 3rem; color: white; overflow: hidden; border: 3px solid var(--border);
+        }
+        .team-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+        .team-name { font-size: 1.3rem; font-weight: 600; color: var(--gold); margin-bottom: 0.5rem; }
+        .team-role { color: var(--text2); font-size: 0.9rem; margin-bottom: 1rem; }
+        .team-description {
+            color: var(--text2); font-size: 0.85rem; line-height: 1.5; text-align: left;
+            background: rgba(255, 255, 255, 0.05); padding: 1rem; border-radius: 10px;
+            border-left: 3px solid var(--gold);
+        }
+
+        /* Texto con gradiente */
+        .gradient-text {
+            background: linear-gradient(45deg, var(--gold), var(--blue));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        /* Línea de tiempo */
+        .timeline { position: relative; max-width: 800px; margin: 0 auto; padding: 2rem 0; }
+        .timeline::after {
+            content: ''; position: absolute; width: 3px;
+            background: linear-gradient(45deg, var(--gold), var(--blue));
+            top: 0; bottom: 0; left: 50%; margin-left: -1.5px;
+        }
+        .timeline-item { padding: 10px 40px; position: relative; background-color: inherit; width: 50%; }
+        .timeline-item::after {
+            content: ''; position: absolute; width: 20px; height: 20px;
+            right: -10px; background: var(--gold); border: 4px solid var(--bg);
+            top: 15px; border-radius: 50%; z-index: 1;
+        }
+        .timeline-item:nth-child(odd) { left: 0; }
+        .timeline-item:nth-child(even) { left: 50%; }
+        .timeline-item:nth-child(even)::after { left: -10px; }
+        .timeline-content {
+            padding: 20px 30px; background: var(--glass); position: relative;
+            border-radius: 15px; border: 1px solid var(--border); backdrop-filter: blur(10px);
+        }
+        .timeline-date { color: var(--gold); font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem; }
+
+        /* Grid de estadísticas */
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem; margin-top: 2rem;
+        }
+        .stat-card {
+            background: var(--glass); backdrop-filter: blur(10px);
+            border: 1px solid var(--border); border-radius: 15px;
+            padding: 2rem; text-align: center; transition: all 0.3s ease;
+        }
+        .stat-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+        .stat-number { font-size: 2.5rem; font-weight: 700; color: var(--gold); margin-bottom: 0.5rem; }
+        .stat-label { color: var(--text2); font-size: 0.9rem; }
+
+        /* Características de IA */
+        .ai-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .ai-card {
+            background: var(--glass); backdrop-filter: blur(10px);
+            border: 1px solid var(--border); border-radius: 15px;
+            padding: 2rem; transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .ai-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+        .ai-icon { font-size: 3rem; color: var(--gold); margin-bottom: 1rem; }
+        .ai-card h3 { margin-bottom: 0.5rem; color: var(--gold); font-size: 1.2rem; }
+        .ai-card p { font-size: 0.9rem; color: var(--text2); line-height: 1.5; }
+
+        /* Dashboard IA integrado */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1400px;
+            margin: 2rem 0;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, var(--glass) 0%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        .metric-card:hover::before { left: 100%; }
+        .metric-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 80px rgba(31, 38, 135, 0.5);
+            border-color: var(--gold);
+        }
+
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .metric-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--gold), var(--blue));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+        .metric-label {
+            color: var(--text2);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .metric-trend {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+        }
+        .trend-up { color: var(--success); }
+        .trend-down { color: var(--danger); }
+        .trend-stable { color: var(--info); }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, var(--gold), var(--blue));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        /* Gráficos */
+        .chart-container {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            height: 400px;
+        }
+
+        /* Recomendaciones inteligentes */
+        .recommendations-panel {
+            background: linear-gradient(135deg, var(--glass) 0%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .recommendation-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        .recommendation-item:hover {
+            background: rgba(255, 215, 0, 0.1);
+            transform: translateX(5px);
+        }
+        .recommendation-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, var(--blue), var(--purple));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        /* Chat emocional mejorado */
+        .chat-container {
+            background: linear-gradient(135deg, var(--glass) 0%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .chat-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--purple), var(--blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            position: relative;
+        }
+
+        .chat-avatar::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            width: 15px;
+            height: 15px;
+            background: var(--success);
+            border-radius: 50%;
+            border: 2px solid var(--bg);
+        }
+
+        .chat-info h3 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .chat-status {
+            color: var(--success);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            scroll-behavior: smooth;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 15px;
+            max-width: 80%;
+            animation: messageSlide 0.3s ease;
+        }
+
+        @keyframes messageSlide {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.ai {
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            color: white;
+            margin-right: auto;
+            border-bottom-left-radius: 5px;
+        }
+
+        .message.user {
+            background: linear-gradient(135deg, var(--gold), #ff6b35);
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message-sender {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .message-text {
+            line-height: 1.5;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            border-radius: 15px;
+            border-bottom-left-radius: 5px;
+            max-width: 80%;
+            margin-right: auto;
+            color: white;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            animation: typingDot 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typingDot {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        .chat-input-container {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 25px;
+            background: var(--glass);
+            color: var(--text);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+        }
+
+        .chat-send-btn {
+            background: linear-gradient(45deg, var(--gold), var(--blue));
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-send-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .chat-send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Fases de desarrollo */
+        .development-phases {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem; margin-top: 2rem;
+        }
+        .phase-card {
+            background: var(--glass); backdrop-filter: blur(10px);
+            border: 1px solid var(--border); border-radius: 15px;
+            padding: 2rem; transition: all 0.3s ease;
+            position: relative; overflow: hidden;
+        }
+        .phase-card::before {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 4px; height: 100%; background: linear-gradient(45deg, var(--gold), var(--blue));
+        }
+        .phase-number {
+            position: absolute; top: 1rem; right: 1rem;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: var(--gold); color: var(--bg);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 1.2rem;
+        }
+
+        /* Entradas de bitácora */
+        .bitacora-entry {
+            background: var(--glass); backdrop-filter: blur(10px);
+            border: 1px solid var(--border); border-radius: 15px;
+            padding: 2rem; margin-bottom: 2rem; border-left: 4px solid var(--gold);
+        }
+        .bitacora-date { color: var(--gold); font-weight: 600; margin-bottom: 1rem; font-size: 1.1rem; }
+
+        /* Efectos de partículas */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: float 6s infinite linear;
+            opacity: 0.3;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Media queries para responsividad */
+        @media (max-width: 768px) {
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-item::before { left: 60px; border: medium solid var(--text); border-width: 10px 10px 10px 0; border-color: transparent var(--glass) transparent transparent; }
+            .timeline-item:nth-child(odd), .timeline-item:nth-child(even) { left: 0%; }
+            .timeline-item:nth-child(even)::after { left: 21px; }
+            .stats-grid, .ai-features, .development-phases { grid-template-columns: 1fr; }
+            .header { padding: 1rem; }
+            .hero-title { font-size: 3rem; }
+            .section { padding: 2rem 1rem; }
+            .content-card { margin: 1rem; padding: 1.5rem; }
+            .team-grid { grid-template-columns: 1fr; }
+            .modal-content { margin: 1rem; padding: 1.5rem; }
+            .logo { font-size: 1.5rem; }
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .nav-sidebar { left: -250px; }
+            main { margin-left: 0; }
+        }
+        
+        @media (max-width: 1024px) {
+            .ai-features { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <header class="header">
+        <div class="logo">EMOTIFIT</div>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+        </div>
+    </header>
+
+    <nav class="nav-sidebar" id="navSidebar">
+        <ul class="nav-menu">
+            <li><a href="#inicio" class="nav-link active"><i class="fas fa-home"></i> Inicio</a></li>
+            <li><a href="#nosotros" class="nav-link"><i class="fas fa-users"></i> Nosotros</a></li>
+            <li><a href="#corporativo" class="nav-link"><i class="fas fa-building"></i> Corporativo</a></li>
+            <li><a href="#servicios" class="nav-link"><i class="fas fa-cogs"></i> Servicios</a></li>
+            <li><a href="#inteligencia-artificial" class="nav-link"><i class="fas fa-robot"></i> Inteligencia Artificial</a></li>
+            <li><a href="#tecnologia" class="nav-link"><i class="fas fa-microchip"></i> Tecnología</a></li>
+            <li><a href="#mundo3d" class="nav-link"><i class="fas fa-cube"></i> Mundo 3D</a></li>
+            <li><a href="#digitaltwin" class="nav-link"><i class="fas fa-clone"></i> Digital Twin</a></li>
+            <li><a href="#basedatos" class="nav-link"><i class="fas fa-database"></i> Base de Datos</a></li>
+            <li><a href="#dashboard" class="nav-link"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+            <li><a href="#cronograma" class="nav-link"><i class="fas fa-calendar-alt"></i> Cronograma</a></li>
+            <li><a href="#bitacoras" class="nav-link"><i class="fas fa-book"></i> Bitácoras</a></li>
+            <li><a href="#contacto" class="nav-link"><i class="fas fa-envelope"></i> Contacto</a></li>
+        </ul>
+    </nav>
+
+    <main style="margin-left: 250px;">
+        <section id="inicio" class="section">
+            <h1 class="hero-title">EMOTIFIT</h1>
+            <p class="hero-subtitle">Revolucionando el monitoreo de salud con tecnología inteligente que cuida tu bienestar físico y mental</p>
+            <div class="content-card show" id="emotifitContent">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(45deg, var(--gold), var(--blue)); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 2rem; color: white; box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                </div>
+                <h2>¿Qué es Emotifit?</h2>
+                <p>Una manilla inteligente que monitorea tus pulsaciones y evalúa tu estado físico y mental mediante preguntas personalizadas, ayudándote a mantener un bienestar integral.</p>
+                <h2>¿Por qué Emotifit?</h2>
+                <p>Innovamos las pulseras tradicionales para crear una experiencia única que te ayuda a cuidarte de manera integral, no solo físicamente sino también mentalmente, de forma saludable y productiva.</p>
+                <h2>¿Cómo funciona?</h2>
+                <p>Utilizamos tecnología avanzada de sensores y algoritmos de IA para analizar tus datos biométricos y proporcionarte insights personalizados sobre tu bienestar.</p>
+            </div>
+        </section>
+
+        <section id="nosotros" class="section">
+            <h1>Nosotros</h1>
+            <div class="content-card show">
+                <h2>Nuestra Misión</h2>
+                <p>Transformar la manera en que las personas cuidan su salud física y mental a través de tecnología innovadora, accesible y personalizada.</p>
+                <h2>Nuestra Visión</h2>
+                <p>Ser la plataforma líder mundial en monitoreo integral de bienestar, empoderando a millones de personas para que tomen control de su salud de manera proactiva.</p>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar"><i class="fas fa-user-tie"></i></div>
+                    <div class="team-name">Dr. Ana Martínez</div>
+                    <div class="team-role">CEO & Fundadora</div>
+                    <div class="team-description">
+                        Doctora en Medicina con especialización en Cardiología. 15 años de experiencia en tecnología médica y desarrollo de dispositivos de monitoreo de salud.
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar"><i class="fas fa-code"></i></div>
+                    <div class="team-name">Ing. Carlos Rodríguez</div>
+                    <div class="team-role">CTO</div>
+                    <div class="team-description">
+                        Ingeniero en Sistemas con maestría en Inteligencia Artificial. Experto en desarrollo de algoritmos de machine learning para aplicaciones de salud.
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar"><i class="fas fa-brain"></i></div>
+                    <div class="team-name">Dra. María González</div>
+                    <div class="team-role">Directora de Psicología</div>
+                    <div class="team-description">
+                        Psicóloga clínica especializada en bienestar mental y terapia digital. Responsable del desarrollo de nuestro asistente emocional IA.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="corporativo" class="section">
+            <h1>Información Corporativa</h1>
+            <div class="content-card show">
+                <h2>Emotifit Technologies S.A.S.</h2>
+                <p><strong>NIT:</strong> 901.234.567-8</p>
+                <p><strong>Fundación:</strong> 2023</p>
+                <p><strong>Sede Principal:</strong> Bogotá, Colombia</p>
+                <p><strong>Empleados:</strong> 45+ profesionales</p>
+                <p><strong>Inversión:</strong> $2.5M USD en financiamiento inicial</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">10K+</div>
+                    <div class="stat-label">Usuarios Beta</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Satisfacción</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Monitoreo</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Países</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="servicios" class="section">
+            <h1>Servicios</h1>
+            <div class="content-card show">
+                <h2>Monitoreo Continuo de Salud</h2>
+                <p>Seguimiento 24/7 de tus signos vitales con alertas inteligentes y análisis predictivo.</p>
+                <h2>Evaluación Psicológica Personalizada</h2>
+                <p>Evaluación personalizada de tu estado emocional y recomendaciones para mejorar tu salud mental.</p>
+                <h2>Coaching de Bienestar</h2>
+                <p>Recomendaciones personalizadas basadas en IA para optimizar tu estilo de vida y bienestar general.</p>
+                <h2>Integración con Profesionales de Salud</h2>
+                <p>Conexión directa con médicos y psicólogos para seguimiento profesional de tu progreso.</p>
+            </div>
+        </section>
+
+        <section id="inteligencia-artificial" class="section">
+            <h1 style="background: linear-gradient(45deg, var(--gold), var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Inteligencia Artificial</h1>
+            
+            <!-- Dashboard IA Integrado -->
+            <div class="dashboard-grid">
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div class="metric-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <div class="metric-trend trend-stable">
+                            <i class="fas fa-minus"></i>
+                            <span>Estable</span>
+                        </div>
+                    </div>
+                    <div class="metric-value" id="avgHeartRate">72</div>
+                    <div class="metric-label">Pulsaciones promedio (bpm)</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 72%"></div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div class="metric-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="metric-trend trend-up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+5%</span>
+                        </div>
+                    </div>
+                    <div class="metric-value" id="wellnessScore">85</div>
+                    <div class="metric-label">Puntuación de Bienestar</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%"></div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div class="metric-icon">
+                            <i class="fas fa-smile"></i>
+                        </div>
+                        <div class="metric-trend trend-stable">
+                            <i class="fas fa-minus"></i>
+                            <span>Estable</span>
+                        </div>
+                    </div>
+                    <div class="metric-value" id="moodScore">7.8</div>
+                    <div class="metric-label">Estado de Ánimo (1-10)</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 78%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráfico de pulsaciones en tiempo real -->
+            <div class="chart-container">
+                <canvas id="heartRateChart"></canvas>
+            </div>
+
+            <!-- Recomendaciones IA -->
+            <div class="recommendations-panel" id="recommendationsPanel">
+                <h2 style="color: var(--gold); margin-bottom: 1.5rem; text-align: center;">Recomendaciones Inteligentes</h2>
+                <!-- Las recomendaciones se generarán dinámicamente -->
+            </div>
+
+            <div class="ai-features">
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Análisis Predictivo</h3>
+                    <p>Algoritmos avanzados que predicen patrones de salud y detectan anomalías antes de que se conviertan en problemas.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-robot"></i></div>
+                    <h3>Asistente Virtual</h3>
+                    <p>IA conversacional especializada en bienestar emocional que te acompaña 24/7 con apoyo personalizado.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Insights Personalizados</h3>
+                    <p>Análisis profundo de tus datos para generar recomendaciones específicas y planes de mejora personalizados.</p>
+                </div>
+            </div>
+
+            <!-- Chat Emocional Mejorado -->
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="chat-avatar">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="chat-info">
+                        <h3>Esperanza - Tu Psicóloga Emocional IA</h3>
+                        <div class="chat-status">
+                            <i class="fas fa-circle"></i>
+                            <span>En línea - Siempre aquí para ti</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message ai">
+                        <div class="message-sender">Esperanza</div>
+                        <div class="message-text">
+                            ¡Hola! Soy Esperanza, tu psicóloga emocional de confianza. Estoy aquí para escucharte con paciencia, comprensión y amor incondicional. 
+                            Mi propósito es ser tu apoyo emocional, ofrecerte un espacio seguro donde puedas expresarte libremente y ayudarte a encontrar el equilibrio y la paz interior que mereces. 
+                            ¿Cómo te sientes hoy? ¿Hay algo en particular que te gustaría compartir conmigo?
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-container">
+                    <input type="text" id="chatInput" class="chat-input" placeholder="Comparte tus sentimientos conmigo..." onkeypress="handleChatKeyPress(event)">
+                    <button class="chat-send-btn" id="chatSendBtn" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="tecnologia" class="section">
+            <h1>Tecnología</h1>
+            <div class="content-card show">
+                <h2>Stack Tecnológico</h2>
+                <p><strong>Hardware:</strong> Sensores biométricos de última generación, procesadores ARM de bajo consumo, conectividad Bluetooth 5.0</p>
+                <p><strong>Software:</strong> React Native para aplicaciones móviles, Node.js para backend, TensorFlow para machine learning</p>
+                <p><strong>Cloud:</strong> AWS para infraestructura escalable, bases de datos MongoDB para almacenamiento de datos biométricos</p>
+                <p><strong>IA/ML:</strong> Modelos de deep learning para análisis de patrones, NLP para procesamiento de texto emocional</p>
+            </div>
+        </section>
+
+        <section id="mundo3d" class="section">
+            <h1>Mundo 3D</h1>
+            <div class="content-card show">
+                <h2>Visualización Inmersiva</h2>
+                <p>Experimenta tus datos de salud en un entorno 3D interactivo que hace que el monitoreo sea más intuitivo y engaging.</p>
+                <h2>Avatar Personal</h2>
+                <p>Tu avatar 3D personalizado refleja tu estado de salud en tiempo real, cambiando colores y animaciones según tus métricas biométricas.</p>
+                <h2>Entornos Terapéuticos</h2>
+                <p>Espacios virtuales diseñados para relajación y meditación, con paisajes que se adaptan a tu estado emocional.</p>
+            </div>
+        </section>
+
+        <section id="digitaltwin" class="section">
+            <h1>Digital Twin</h1>
+            <div class="content-card show">
+                <h2>Tu Gemelo Digital de Salud</h2>
+                <p>Creamos una representación digital completa de tu perfil de salud que evoluciona contigo en tiempo real.</p>
+                <h2>Simulaciones Predictivas</h2>
+                <p>Nuestro digital twin puede simular diferentes escenarios de salud para ayudarte a tomar mejores decisiones sobre tu bienestar.</p>
+                <h2>Personalización Extrema</h2>
+                <p>Cada gemelo digital es único, adaptándose a tu genética, estilo de vida, historial médico y preferencias personales.</p>
+            </div>
+        </section>
+
+        <section id="basedatos" class="section">
+            <h1>Base de Datos</h1>
+            <div class="content-card show">
+                <h2>Arquitectura de Datos Segura</h2>
+                <p>Implementamos las más altas medidas de seguridad para proteger tu información personal y médica con encriptación end-to-end.</p>
+                <h2>Big Data Analytics</h2>
+                <p>Procesamos millones de puntos de datos biométricos para generar insights poblacionales que mejoran nuestros algoritmos.</p>
+                <h2>Cumplimiento Normativo</h2>
+                <p>Cumplimos con HIPAA, GDPR y todas las regulaciones internacionales de protección de datos médicos.</p>
+            </div>
+        </section>
+
+        <section id="dashboard" class="section">
+            <h1>Dashboard</h1>
+            <div class="content-card show">
+                <h2>Panel de Control Inteligente</h2>
+                <p>Visualiza todos tus datos de salud en un dashboard intuitivo con gráficos interactivos y métricas en tiempo real.</p>
+                <h2>Alertas Personalizadas</h2>
+                <p>Recibe notificaciones inteligentes basadas en tus patrones únicos de salud y objetivos personales.</p>
+                <h2>Reportes Automáticos</h2>
+                <p>Genera reportes detallados de tu progreso que puedes compartir con tu médico o equipo de salud.</p>
+            </div>
+        </section>
+
+        <section id="cronograma" class="section">
+            <h1>Cronograma de Desarrollo</h1>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Q1 2024</div>
+                        <h3>Fase Alpha</h3>
+                        <p>Desarrollo del prototipo inicial y pruebas internas con el equipo de desarrollo.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Q2 2024</div>
+                        <h3>Fase Beta</h3>
+                        <p>Lanzamiento de la versión beta con 1,000 usuarios seleccionados para pruebas extensivas.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Q3 2024</div>
+                        <h3>Lanzamiento Público</h3>
+                        <p>Lanzamiento oficial de Emotifit al mercado con funcionalidades completas.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Q4 2024</div>
+                        <h3>Expansión Internacional</h3>
+                        <p>Expansión a mercados internacionales y desarrollo de nuevas funcionalidades.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="bitacoras" class="section">
+            <h1>Bitácoras de Desarrollo</h1>
+            
+            <div class="bitacora-entry">
+                <div class="bitacora-date">15 de Enero, 2024</div>
+                <h3>Implementación de IA Avanzada</h3>
+                <p>Se completó la integración del sistema de inteligencia artificial avanzada con capacidades de análisis predictivo, recomendaciones personalizadas y detección de patrones anómalos. El sistema ahora puede procesar datos biométricos en tiempo real y generar insights personalizados para cada usuario.</p>
+                <p><strong>Logros:</strong></p>
+                <ul style="text-align: left; margin-left: 2rem; color: var(--text2);">
+                    <li>Dashboard interactivo con métricas en tiempo real</li>
+                    <li>Sistema de recomendaciones basado en IA</li>
+                    <li>Análisis de patrones con niveles de confianza</li>
+                    <li>Gamificación para motivar a los usuarios</li>
+                    <li>Chat emocional mejorado con Esperanza IA</li>
+                </ul>
+            </div>
+
+            <div class="bitacora-entry">
+                <div class="bitacora-date">10 de Enero, 2024</div>
+                <h3>Optimización de la Interfaz de Usuario</h3>
+                <p>Se implementaron las nuevas secciones corporativas y se optimizó la interfaz de usuario. Se agregaron secciones de Inteligencia Artificial, Cronograma, Bitácoras y Desarrollo para mejorar la transparencia del proyecto.</p>
+            </div>
+
+            <div class="bitacora-entry">
+                <div class="bitacora-date">5 de Enero, 2024</div>
+                <h3>Integración del Sistema de Chat Emocional</h3>
+                <p>Se desarrolló e integró el asistente de IA "Esperanza" para apoyo emocional. El sistema utiliza procesamiento de lenguaje natural para brindar respuestas empáticas y personalizadas.</p>
+            </div>
+        </section>
+
+        <section id="contacto" class="section">
+            <h1>Contacto</h1>
+            <div class="content-card show">
+                <h2>¿Listo para transformar tu bienestar?</h2>
+                <p><strong>Email:</strong> info@emotifit.com</p>
+                <p><strong>Teléfono:</strong> +57 (1) 234-5678</p>
+                <p><strong>Dirección:</strong> Carrera 7 #32-16, Bogotá, Colombia</p>
+                <p><strong>Horario:</strong> Lunes a Viernes, 8:00 AM - 6:00 PM</p>
+                <div style="margin-top: 2rem;">
+                    <a href="mailto:info@emotifit.com" class="cta-button">Contáctanos</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Sistema de IA Emocional Avanzado para Esperanza
+        class EsperanzaAI {
+            constructor() {
+                this.conversationHistory = [];
+                this.userEmotionalState = { primary: 'neutral', intensity: 0 };
+                this.sessionStartTime = new Date();
+                this.empathyLevel = 10; // Máximo nivel de empatía
+                this.supportStrategies = {
+                    anxiety: ["respiración profunda", "mindfulness", "reafirmación", "validación", "planificación de pequeños pasos"],
+                    depression: ["validación", "fomento de la esperanza", "pequeños logros", "conexión social", "búsqueda de ayuda profesional"],
+                    stress: ["técnicas de relajación", "gestión del tiempo", "autocuidado", "establecimiento de límites", "ejercicio físico"],
+                    anger: ["pausa y reflexión", "expresión asertiva", "comprensión de la causa", "técnicas de enfriamiento"],
+                    joy: ["celebración", "gratitud", "compartir la felicidad", "mantener el equilibrio"],
+                    sadness: ["validación", "consuelo", "expresión emocional", "conexión", "esperanza"],
+                    neutral: ["escucha activa", "exploración de intereses", "reflexión guiada"]
+                };
+                this.personalityTraits = {
+                    patience: 10,
+                    compassion: 10,
+                    wisdom: 9,
+                    warmth: 10,
+                    understanding: 10,
+                    activeListening: 10,
+                    nonJudgmental: 10,
+                    encouraging: 10
+                };
+                this.sentimentAnalysisModel = null; // Placeholder for a more advanced sentiment model
+                this.loadSentimentModel();
+            }
+
+            async loadSentimentModel() {
+                // En un entorno real, aquí se cargaría un modelo de NLP (ej. TensorFlow.js, Hugging Face Transformers)
+                // Por simplicidad, usaremos un modelo simulado.
+                this.sentimentAnalysisModel = {
+                    predict: (text) => {
+                        const lowerText = text.toLowerCase();
+                        if (lowerText.includes('feliz') || lowerText.includes('alegre') || lowerText.includes('bien')) return { sentiment: 'positive', score: 0.9 };
+                        if (lowerText.includes('triste') || lowerText.includes('mal') || lowerText.includes('deprimido')) return { sentiment: 'negative', score: 0.8 };
+                        if (lowerText.includes('ansioso') || lowerText.includes('estresado') || lowerText.includes('preocupado')) return { sentiment: 'negative', score: 0.7 };
+                        if (lowerText.includes('enojado') || lowerText.includes('frustrado')) return { sentiment: 'negative', score: 0.6 };
+                        return { sentiment: 'neutral', score: 0.5 };
+                    }
+                };
+            }
+
+            async analyzeEmotionalContent(message) {
+                const emotionalKeywords = {
+                    anxiety: ["ansiedad", "nervioso", "preocupado", "miedo", "pánico", "inquieto", "incertidumbre", "angustia", "temor"],
+                    depression: ["triste", "deprimido", "vacío", "sin esperanza", "solo", "desesperanzado", "melancólico", "desanimado", "abatido"],
+                    stress: ["estrés", "presión", "agobiado", "abrumado", "tenso", "cansado", "agotado", "exigencia", "sobrecarga"],
+                    anger: ["enojado", "furioso", "molesto", "irritado", "frustrado", "rabioso", "indignado", "resentido", "impotente"],
+                    joy: ["feliz", "alegre", "contento", "emocionado", "bien", "genial", "optimista", "entusiasmado", "agradecido"],
+                    sadness: ["triste", "melancólico", "desanimado", "dolido", "afligido", "pena", "pesar", "desilusión"]
+                };
+
+                let detectedEmotions = [];
+                let intensity = 0;
+                const lowerMessage = message.toLowerCase();
+
+                for (let emotion in emotionalKeywords) {
+                    for (let keyword of emotionalKeywords[emotion]) {
+                        if (lowerMessage.includes(keyword)) {
+                            detectedEmotions.push(emotion);
+                            intensity += 1;
+                        }
+                    }
+                }
+
+                // Análisis de sentimiento más avanzado (simulado)
+                const sentimentResult = this.sentimentAnalysisModel ? await this.sentimentAnalysisModel.predict(message) : { sentiment: 'neutral', score: 0.5 };
+                if (sentimentResult.sentiment === 'positive' && !detectedEmotions.includes('joy')) detectedEmotions.push('joy');
+                if (sentimentResult.sentiment === 'negative' && detectedEmotions.length === 0) detectedEmotions.push('sadness'); // Default negative to sadness
+
+                return {
+                    emotions: detectedEmotions,
+                    intensity: Math.min(intensity + (sentimentResult.score * 5), 10), // Combinar intensidad de palabras clave y score de sentimiento
+                    primaryEmotion: detectedEmotions[0] || sentimentResult.sentiment === 'positive' ? 'joy' : 'neutral'
+                };
+            }
+
+            generateEmpathicResponse(userMessage, emotionalAnalysis) {
+                const responses = {
+                    anxiety: [
+                        "Entiendo que te sientes ansioso/a, y quiero que sepas que es completamente normal sentirse así. La ansiedad es una respuesta natural de nuestro cuerpo, pero podemos trabajar juntos para manejarla. Estoy aquí para ti, con toda mi paciencia y cariño. ¿Te gustaría que practiquemos algunos ejercicios de respiración para encontrar un poco de calma?",
+                        "Percibo tu preocupación y quiero que sepas que estoy aquí para apoyarte con amor incondicional. La ansiedad puede ser abrumadora, pero recuerda que eres más fuerte de lo que crees. Con coherencia y apoyo, podemos explorar esto juntos. ¿Qué específicamente te está generando más ansiedad en este momento?",
+                        "Tu ansiedad es válida y comprensible. A veces nuestro corazón y mente van muy rápido, pero podemos encontrar maneras de calmarnos juntos. Con paciencia, podemos desentrañar estos sentimientos. ¿Has notado qué situaciones o pensamientos tienden a aumentar tu ansiedad?"
+                    ],
+                    depression: [
+                        "Siento mucho que estés pasando por este momento difícil. La tristeza profunda puede hacernos sentir muy solos, pero quiero que sepas que no estás solo/a. Estoy aquí contigo, con todo mi amor y comprensión, y aunque ahora parezca imposible, las cosas pueden mejorar. ¿Cómo ha sido tu día hoy?",
+                        "Reconozco el dolor que estás sintiendo, y quiero que sepas que tu sufrimiento es real y válido. La depresión puede hacer que todo se sienta sin esperanza, pero eres valioso/a y mereces sentirte mejor. Con paciencia, podemos dar pequeños pasos. ¿Hay algo pequeño que solía darte alegría?",
+                        "Entiendo que te sientes vacío/a o sin energía. La depresión puede ser como una nube pesada, pero recuerda que las nubes siempre pasan. Estoy aquí para caminar contigo en este proceso, con coherencia y apoyo constante. ¿Has podido hablar con alguien más sobre cómo te sientes?"
+                    ],
+                    stress: [
+                        "Puedo sentir que estás bajo mucha presión. El estrés puede ser realmente agotador, tanto física como emocionalmente. Es importante que te des permiso para pausar y respirar. Con paciencia y amor, podemos buscar soluciones. ¿Qué es lo que más te está estresando en este momento?",
+                        "Entiendo que te sientes abrumado/a. A veces la vida nos presenta más de lo que sentimos que podemos manejar, pero recuerda que no tienes que cargar con todo solo/a. Estoy aquí para ayudarte a encontrar claridad. ¿Podríamos hablar sobre qué cosas podrías delegar o posponer?",
+                        "El estrés que describes es muy comprensible. Cuando tenemos muchas responsabilidades, es natural sentirnos tensos. Pero tu bienestar es prioritario. Con mi apoyo incondicional, ¿cuándo fue la última vez que hiciste algo solo para ti?"
+                    ],
+                    anger: [
+                        "Puedo percibir tu frustración, y quiero que sepas que es completamente válido sentirse enojado/a. La ira a menudo nos dice que algo importante para nosotros ha sido afectado. Con paciencia, podemos explorar la raíz de este sentimiento. ¿Te gustaría contarme qué te ha molestado?",
+                        "Entiendo tu enojo, y está bien sentirse así. A veces la ira es una emoción que protege otras emociones más vulnerables como la tristeza o el miedo. Con amor y comprensión, ¿crees que hay algo más profundo detrás de esta frustración?",
+                        "Tu enojo es una emoción válida y tiene un mensaje importante. Antes de que hagamos algo con esa energía, ¿qué te parece si respiramos juntos un momento para que puedas expresar lo que realmente sientes con coherencia?"
+                    ],
+                    joy: [
+                        "¡Qué maravilloso escuchar que te sientes bien! Tu alegría me llena de felicidad también. Es hermoso cuando podemos reconocer y celebrar los momentos positivos. Con todo mi cariño, ¿qué ha contribuido a que te sientas así de bien?",
+                        "Me encanta percibir tu energía positiva. La alegría es contagiosa y es un regalo tanto para ti como para quienes te rodean. Con paciencia y gratitud, ¿te gustaría compartir qué te está haciendo sentir tan feliz?",
+                        "Tu felicidad es realmente hermosa de presenciar. Estos momentos de alegría son preciosos y merecen ser celebrados. Con amor y coherencia, ¿cómo podríamos hacer para que mantengas esta sensación positiva?"
+                    ],
+                    sadness: [
+                        "Siento mucho que estés triste. La tristeza es una emoción profunda y necesaria, aunque sea dolorosa. Quiero que sepas que está bien sentirse así y que no tienes que pasar por esto solo/a. Estoy aquí para acompañarte con todo mi amor. ¿Te gustaría contarme qué te ha entristecido?",
+                        "Puedo sentir tu dolor, y quiero que sepas que tu tristeza es completamente válida. A veces llorar y sentir tristeza es la forma en que nuestro corazón procesa las experiencias difíciles. Estoy aquí para acompañarte con paciencia y comprensión. ¿Cómo puedo apoyarte mejor?",
+                        "La tristeza que sientes es real y comprensible. Es una emoción que nos conecta con lo que realmente importa en nuestras vidas. Aunque duela, también puede ser sanadora. Con coherencia y apoyo, ¿hay algo específico que te gustaría compartir conmigo?"
+                    ],
+                    neutral: [
+                        "Te escucho con toda mi atención y cariño. Cada persona y cada momento es único, y estoy aquí para acompañarte en lo que necesites. Con paciencia y amor, ¿cómo te sientes en este momento? ¿Hay algo en particular en lo que te gustaría que te apoye?",
+                        "Gracias por confiar en mí y compartir conmigo. Tu bienestar emocional es muy importante, y estoy aquí para brindarte el apoyo que necesites con coherencia y comprensión. ¿Qué está pasando en tu vida en este momento?",
+                        "Me alegra que estés aquí conmigo. Cada conversación es una oportunidad para crecer y sanar juntos. Con mi apoyo incondicional, ¿hay algo en tu corazón o en tu mente que te gustaría explorar hoy?"
+                    ]
+                };
+
+                const emotionResponses = responses[emotionalAnalysis.primaryEmotion] || responses.neutral;
+                let selectedResponse = emotionResponses[Math.floor(Math.random() * emotionResponses.length)];
+
+                // Agregar elementos de seguimiento basados en la intensidad emocional
+                let followUp = "";
+                if (emotionalAnalysis.intensity > 7) {
+                    followUp = " Noto que esto te está afectando profundamente. Con mi paciencia y amor, ¿te gustaría que hablemos sobre algunas estrategias específicas que podrían ayudarte a sentirte mejor?";
+                } else if (emotionalAnalysis.intensity > 4) {
+                    followUp = " ¿Te gustaría que exploremos juntos algunas formas de manejar estos sentimientos con coherencia?";
+                }
+
+                return selectedResponse + followUp;
+            }
+
+            generateContextualResponse(userMessage) {
+                const lowerMessage = userMessage.toLowerCase();
+                
+                // Respuestas específicas a situaciones comunes
+                if (lowerMessage.includes('trabajo') || lowerMessage.includes('laboral') || lowerMessage.includes('empleo')) {
+                    return "El trabajo puede ser una fuente significativa de estrés y también de satisfacción. Es importante encontrar un equilibrio saludable. Con paciencia y comprensión, ¿cómo te sientes en tu ambiente laboral? ¿Hay algo específico del trabajo que te está afectando?";
+                }
+                
+                if (lowerMessage.includes('familia') || lowerMessage.includes('padres') || lowerMessage.includes('hijos') || lowerMessage.includes('hermanos')) {
+                    return "Las relaciones familiares pueden ser complejas y emotivas. Cada familia tiene su propia dinámica, y es natural que a veces surjan desafíos. Con amor y coherencia, ¿te gustaría contarme más sobre tu situación familiar y cómo te está afectando?";
+                }
+                
+                if (lowerMessage.includes('pareja') || lowerMessage.includes('novio') || lowerMessage.includes('novia') || lowerMessage.includes('esposo') || lowerMessage.includes('esposa') || lowerMessage.includes('relación')) {
+                    return "Las relaciones de pareja son una parte muy importante de nuestras vidas emocionales. Pueden traernos mucha alegría, pero también desafíos. Con paciencia y apoyo, ¿cómo te sientes en tu relación? ¿Hay algo específico que te gustaría explorar?";
+                }
+                
+                if (lowerMessage.includes('sueño') || lowerMessage.includes('dormir') || lowerMessage.includes('insomnio') || lowerMessage.includes('descanso')) {
+                    return "El sueño es fundamental para nuestro bienestar emocional y físico. Cuando no dormimos bien, todo puede sentirse más difícil. Con coherencia y cariño, ¿cómo han sido tus patrones de sueño últimamente? ¿Hay algo que crees que podría estar afectando tu descanso?";
+                }
+                
+                if (lowerMessage.includes('futuro') || lowerMessage.includes('metas') || lowerMessage.includes('objetivos') || lowerMessage.includes('planes')) {
+                    return "Pensar en el futuro puede generar tanto emoción como ansiedad. Es natural tener esperanzas y también preocupaciones sobre lo que está por venir. Con paciencia y comprensión, ¿qué pensamientos sobre el futuro están ocupando tu mente? ¿Te sientes optimista o preocupado/a?";
+                }
+
+                // Si no hay contexto específico, usar análisis emocional
+                const emotionalAnalysis = await this.analyzeEmotionalContent(userMessage);
+                return this.generateEmpathicResponse(userMessage, emotionalAnalysis);
+            }
+
+            async processMessage(userMessage) {
+                // Actualizar estado emocional del usuario basado en el último mensaje
+                const emotionalAnalysis = await this.analyzeEmotionalContent(userMessage);
+                this.userEmotionalState = emotionalAnalysis;
+
+                // Guardar en historial
+                this.conversationHistory.push({
+                    sender: 'user',
+                    message: userMessage,
+                    timestamp: new Date(),
+                    emotionalAnalysis: emotionalAnalysis
+                });
+
+                // Generar respuesta empática y contextual
+                const response = await this.generateContextualResponse(userMessage);
+
+                // Guardar respuesta en historial
+                this.conversationHistory.push({
+                    sender: 'ai',
+                    message: response,
+                    timestamp: new Date()
+                });
+
+                return response;
+            }
+        }
+
+        // Sistema de IA para análisis de bienestar (del código anterior)
+        class EmotiFitAI {
+            constructor() {
+                this.heartRateData = [];
+                this.wellnessData = [];
+                this.moodData = [];
+                this.stressData = [];
+                this.userProfile = {
+                    age: 30,
+                    restingHeartRate: 65,
+                    maxHeartRate: 190,
+                    fitnessLevel: 'intermediate'
+                };
+                this.init();
+            }
+
+            init() {
+                this.generateInitialData();
+                this.setupCharts();
+                this.startRealTimeUpdates();
+                this.generateRecommendations();
+            }
+
+            generateInitialData() {
+                const now = new Date();
+                for (let i = 29; i >= 0; i--) {
+                    const date = new Date(now.getTime() - (i * 24 * 60 * 60 * 1000));
+                    const timeOfDay = date.getHours();
+                    let baseHeartRate = this.userProfile.restingHeartRate;
+                    
+                    if (timeOfDay >= 6 && timeOfDay <= 9) baseHeartRate += 10;
+                    if (timeOfDay >= 12 && timeOfDay <= 14) baseHeartRate += 5;
+                    if (timeOfDay >= 18 && timeOfDay <= 20) baseHeartRate += 15;
+                    
+                    const heartRate = baseHeartRate + Math.random() * 20;
+                    const wellness = Math.max(0, Math.min(100, 80 + Math.random() * 20 - 10));
+                    const mood = Math.max(1, Math.min(10, 7 + Math.random() * 3 - 1.5));
+
+                    this.heartRateData.push({ date, value: heartRate });
+                    this.wellnessData.push({ date, value: wellness });
+                    this.moodData.push({ date, value: mood });
+                }
+            }
+
+            setupCharts() {
+                const heartRateCtx = document.getElementById('heartRateChart').getContext('2d');
+                this.heartRateChart = new Chart(heartRateCtx, {
+                    type: 'line',
+                    data: {
+                        labels: this.heartRateData.slice(-20).map(d => d.date.toLocaleTimeString()),
+                        datasets: [{
+                            label: 'Pulsaciones (bpm)',
+                            data: this.heartRateData.slice(-20).map(d => d.value),
+                            borderColor: '#ffd700',
+                            backgroundColor: 'rgba(255, 215, 0, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: 'Monitoreo de Pulsaciones en Tiempo Real',
+                                color: '#ffffff'
+                            },
+                            legend: {
+                                labels: { color: '#ffffff' }
+                            }
+                        },
+                        scales: {
+                            x: { 
+                                ticks: { color: '#b8c5d6' },
+                                grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                            },
+                            y: { 
+                                ticks: { color: '#b8c5d6' },
+                                grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                            }
+                        }
+                    }
+                });
+            }
+
+            startRealTimeUpdates() {
+                setInterval(() => {
+                    this.updateRealTimeData();
+                    this.updateUI();
+                }, 5000);
+            }
+
+            updateRealTimeData() {
+                const now = new Date();
+                const currentHour = now.getHours();
+                
+                let baseHeartRate = this.userProfile.restingHeartRate;
+                if (currentHour >= 6 && currentHour <= 9) baseHeartRate += 10;
+                if (currentHour >= 18 && currentHour <= 20) baseHeartRate += 15;
+                
+                const newHeartRate = baseHeartRate + Math.random() * 15;
+                const newWellness = Math.max(0, Math.min(100, 80 + Math.random() * 20 - 10));
+                const newMood = Math.max(1, Math.min(10, 7 + Math.random() * 3 - 1.5));
+
+                this.heartRateData.push({ date: now, value: newHeartRate });
+                this.wellnessData.push({ date: now, value: newWellness });
+                this.moodData.push({ date: now, value: newMood });
+
+                if (this.heartRateData.length > 100) {
+                    this.heartRateData.shift();
+                    this.wellnessData.shift();
+                    this.moodData.shift();
+                }
+            }
+
+            updateUI() {
+                const latestHeartRate = this.heartRateData[this.heartRateData.length - 1].value;
+                const latestWellness = this.wellnessData[this.wellnessData.length - 1].value;
+                const latestMood = this.moodData[this.moodData.length - 1].value;
+
+                document.getElementById('avgHeartRate').textContent = Math.round(latestHeartRate);
+                document.getElementById('wellnessScore').textContent = Math.round(latestWellness);
+                document.getElementById('moodScore').textContent = latestMood.toFixed(1);
+
+                this.updateCharts();
+            }
+
+            updateCharts() {
+                this.heartRateChart.data.labels = this.heartRateData.slice(-20).map(d => d.date.toLocaleTimeString());
+                this.heartRateChart.data.datasets[0].data = this.heartRateData.slice(-20).map(d => d.value);
+                this.heartRateChart.update('none');
+            }
+
+            generateRecommendations() {
+                const recommendations = [
+                    {
+                        icon: 'fas fa-walking',
+                        title: 'Actividad Física',
+                        description: 'Basado en tu patrón de pulsaciones, te recomendamos 30 minutos de caminata ligera.',
+                        priority: 'high'
+                    },
+                    {
+                        icon: 'fas fa-leaf',
+                        title: 'Ejercicio de Respiración',
+                        description: 'Tu nivel de estrés ha aumentado. Prueba la técnica 4-7-8 para relajarte.',
+                        priority: 'medium'
+                    },
+                    {
+                        icon: 'fas fa-bed',
+                        title: 'Descanso',
+                        description: 'Tu ritmo cardíaco nocturno sugiere que podrías beneficiarte de más horas de sueño.',
+                        priority: 'high'
+                    },
+                    {
+                        icon: 'fas fa-apple-alt',
+                        title: 'Nutrición',
+                        description: 'Considera incluir más alimentos ricos en magnesio para mejorar tu bienestar cardiovascular.',
+                        priority: 'low'
+                    }
+                ];
+
+                const panel = document.getElementById('recommendationsPanel');
+                panel.innerHTML = '<h2 style="color: var(--gold); margin-bottom: 1.5rem; text-align: center;">Recomendaciones Inteligentes</h2>' +
+                    recommendations.map(rec => `
+                        <div class="recommendation-item">
+                            <div class="recommendation-icon">
+                                <i class="${rec.icon}"></i>
+                            </div>
+                            <div>
+                                <h3 style="color: var(--gold); margin-bottom: 0.5rem;">${rec.title}</h3>
+                                <p style="color: var(--text2); font-size: 0.9rem;">${rec.description}</p>
+                            </div>
+                        </div>
+                    `).join('');
+            }
+        }
+
+        // Instancias globales
+        let esperanzaAI;
+        let emotiFitAI;
+
+        // Funciones del chat
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                addMessageToChat('user', message);
+                input.value = '';
+                
+                showTypingIndicator();
+                
+                // Simular un tiempo de procesamiento más realista para la IA
+                await new Promise(resolve => setTimeout(resolve, 1500 + Math.random() * 1000));
+
+                hideTypingIndicator();
+                const aiResponse = await esperanzaAI.processMessage(message);
+                addMessageToChat('ai', aiResponse);
+            }
+        }
+
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function addMessageToChat(sender, message) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const senderName = sender === 'ai' ? 'Esperanza' : 'Tú';
+            messageDiv.innerHTML = `
+                <div class="message-sender">${senderName}</div>
+                <div class="message-text">${message}</div>
+            `;
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const chatMessages = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'typing-indicator';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = `
+                <div class="typing-dots">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+                <span>Esperanza está escribiendo...</span>
+            `;
+            
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        // Inicialización cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar sistemas de IA
+            esperanzaAI = new EsperanzaAI();
+            emotiFitAI = new EmotiFitAI();
+
+            // Configurar navegación
+            const navSidebar = document.getElementById('navSidebar');
+            const mainContent = document.querySelector('main');
+            
+            // Botón de menú para móviles
+            const menuToggleBtn = document.createElement('div');
+            menuToggleBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            menuToggleBtn.style.cssText = `
+                position: fixed; top: 1rem; left: 1rem; z-index: 1001;
+                background: var(--glass); border: 1px solid var(--border); border-radius: 50%;
+                width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;
+                color: var(--text); cursor: pointer; backdrop-filter: blur(10px);
+                transition: all 0.3s ease;
+            `;
+            document.body.appendChild(menuToggleBtn);
+
+            let sidebarVisible = window.innerWidth > 768;
+
+            menuToggleBtn.addEventListener('click', () => {
+                sidebarVisible = !sidebarVisible;
+                if (sidebarVisible) {
+                    navSidebar.style.left = '0';
+                    if (window.innerWidth > 768) mainContent.style.marginLeft = '250px';
+                } else {
+                    navSidebar.style.left = '-250px';
+                    mainContent.style.marginLeft = '0';
+                }
+            });
+
+            // Navegación suave
+            document.querySelectorAll('.nav-link').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                        
+                        document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+                        this.classList.add('active');
+
+                        if (window.innerWidth <= 768) {
+                            navSidebar.style.left = '-250px';
+                            mainContent.style.marginLeft = '0';
+                            sidebarVisible = false;
+                        }
+                    }
+                });
+            });
+
+            // Responsive design
+            function handleResize() {
+                if (window.innerWidth <= 768) {
+                    mainContent.style.marginLeft = '0';
+                    if (!sidebarVisible) {
+                        navSidebar.style.left = '-250px';
+                    }
+                } else {
+                    if (sidebarVisible) {
+                        mainContent.style.marginLeft = '250px';
+                        navSidebar.style.left = '0';
+                    }
+                }
+            }
+
+            window.addEventListener('resize', handleResize);
+            handleResize();
+
+            // Observador para animar las tarjetas al hacer scroll
+            const contentCards = document.querySelectorAll('.content-card');
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            contentCards.forEach(card => {
+                observer.observe(card);
+            });
+
+            // Generar partículas de fondo
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = `${Math.random() * 100}vw`;
+                particle.style.animationDuration = `${Math.random() * 5 + 5}s`;
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                particlesContainer.appendChild(particle);
+            }
+        });
+    </script>
+</body>
+</html>
+

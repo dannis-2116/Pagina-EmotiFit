@@ -1,0 +1,202 @@
+#include <WiFi.h>
+#include <WebServer.h>
+#include <HTTPClient.h>
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+
+// ------------------------ CONFIGURACIÓN WI-FI ------------------------
+const char* ssid     = "laboratorioInnovacionEducativa";
+const char* password = "2025san26";
+
+// ------------------------ PINES ------------------------
+const int sensorPin = 34;
+const int ledRojo   = 25;   // Alto
+const int ledVerde  = 26;   // Normal
+const int ledAzul   = 27;   // Bajo
+
+// ------------------------ SERVIDOR WEB ------------------------
+WebServer server(80);
+
+// ------------------------ VARIABLES GLOBALES ------------------------
+int    valorSensor   = 0;
+String estadoActual  = "Desconocido";
+unsigned long ultimoEnvio = 0;
+const unsigned long intervaloEnvio = 30000;   // 30 s
+
+// URL Google Forms (sustituir entradas si cambian)
+const String googleFormURL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSdRGiUvQDhORxEq5abfepcXTgRggDIbhH8AsrqvhYcke7vIyg/formResponse";
+
+// ------------------------ OLED SSD1306 ------------------------
+#define SCREEN_WIDTH  128
+#define SCREEN_HEIGHT 64
+#define OLED_RESET    -1
+Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
+
+// -------------------------------------------------------------------
+//  CONFIGURACIÓN INICIAL
+// -------------------------------------------------------------------
+void setup() {
+  Serial.begin(115200);
+
+  // Inicializar OLED
+  if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
+    Serial.println(F("SSD1306 allocation failed"));
+    for (;;);
+  }
+  display.clearDisplay();
+  display.setTextSize(1);
+  display.setTextColor(SSD1306_WHITE);
+  display.setCursor(0, 0);
+  display.println(F("Iniciando..."));
+  display.display();
+
+  // Pines LED
+  pinMode(ledRojo,  OUTPUT);
+  pinMode(ledVerde, OUTPUT);
+  pinMode(ledAzul,  OUTPUT);
+  pinMode(sensorPin, INPUT);
+  apagarTodosLEDs();
+
+  // Conectar Wi-Fi
+  WiFi.begin(ssid, password);
+  Serial.print("Conectando a WiFi");
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+  Serial.println("\nWiFi conectado");
+  Serial.println("IP: " + WiFi.localIP().toString());
+
+  // Rutas servidor
+  server.on("/",       handleRoot);
+  server.on("/estado", handleEstado);
+  server.begin();
+  Serial.println("Servidor HTTP iniciado");
+
+  // Mostrar IP en OLED
+  display.clearDisplay();
+  display.setCursor(0, 0);
+  display.println(F("Conectado!"));
+  display.print(F("IP: "));
+  display.println(WiFi.localIP());
+  display.display();
+  delay(3000);   // Dejar tiempo para leer
+}
+
+// -------------------------------------------------------------------
+//  BUCLE PRINCIPAL
+// -------------------------------------------------------------------
+void loop() {
+  server.handleClient();
+
+  valorSensor = analogRead(sensorPin);
+
+  // Determinar estado
+  if (valorSensor < 1800) {
+    estadoActual = "Bajo";
+    controlarLED(ledAzul);
+  } else if (valorSensor <= 1900) {
+    estadoActual = "Normal";
+    controlarLED(ledVerde);
+  } else {
+    estadoActual = "Alto";
+    controlarLED(ledRojo);
+  }
+
+  // Actualizar OLED
+  display.clearDisplay();
+  display.setTextSize(1);
+  display.setTextColor(SSD1306_WHITE);
+  display.setCursor(0, 0);
+  display.println(F("EmotiFit"));
+  display.print(F("Valor: "));
+  display.println(valorSensor);
+  display.print(F("Estado: "));
+  display.println(estadoActual);
+  display.print(F("IP: "));
+  display.println(WiFi.localIP());
+  display.display();
+
+  // Enviar datos a Google Forms
+  if (millis() - ultimoEnvio >= intervaloEnvio) {
+    enviarDatosGoogleForms();
+    ultimoEnvio = millis();
+  }
+
+  delay(1000);
+}
+
+// -------------------------------------------------------------------
+//  FUNCIONES AUXILIARES
+// -------------------------------------------------------------------
+void controlarLED(int pinLED) {
+  apagarTodosLEDs();
+  digitalWrite(pinLED, HIGH);
+}
+
+void apagarTodosLEDs() {
+  digitalWrite(ledRojo,  LOW);
+  digitalWrite(ledVerde, LOW);
+  digitalWrite(ledAzul,  LOW);
+}
+
+void enviarDatosGoogleForms() {
+  if (WiFi.status() != WL_CONNECTED) return;
+
+  HTTPClient http;
+  http.begin(googleFormURL);
+  http.addHeader("Content-Type", "application/x-www-form-urlencoded");
+
+  // Ajusta los "entry.xxxxxxx" a los reales de tu formulario
+  String datosPost =
+    "entry.2091121003=" + String(valorSensor) +
+    "&entry.305845140=" + estadoActual +
+    "&entry.923950449=" + String(valorSensor);
+
+  int httpCode = http.POST(datosPost);
+  if (httpCode > 0) {
+    Serial.println("Datos enviados. Código: " + String(httpCode));
+  } else {
+    Serial.println("Error al enviar. Código: " + String(httpCode));
+  }
+  http.end();
+}
+
+// -------------------------------------------------------------------
+//  HANDLERS SERVIDOR WEB
+// -------------------------------------------------------------------
+void handleRoot() {
+  String html  = "<!DOCTYPE html><html><head>";
+  html += "<meta name='viewport' content='width=device-width, initial-scale=1'>";
+  html += "<style>";
+  html += "body{font-family:Arial;text-align:center;margin-top:50px;}";
+  html += ".container{max-width:600px;margin:0 auto;}";
+  html += ".valor{font-size:36px;font-weight:bold;}";
+  html += ".estado{font-size:24px;margin:20px;padding:20px;border-radius:10px;color:white;}";
+  html += ".bajo{background:#3498db;}";
+  html += ".normal{background:#2ecc71;}";
+  html += ".alto{background:#e74c3c;}";
+  html += "</style></head><body><div class='container'>";
+  html += "<h1>Sensor XD-58C</h1>";
+  html += "<div class='valor'>Valor: " + String(valorSensor) + "</div>";
+
+  if (estadoActual == "Bajo") {
+    html += "<div class='estado bajo'>Estado: Bajo</div>";
+  } else if (estadoActual == "Normal") {
+    html += "<div class='estado normal'>Estado: Normal</div>";
+  } else {
+    html += "<div class='estado alto'>Estado: Alto</div>";
+  }
+
+  html += "<p>Actualizado: " + String(millis() / 1000) + " s</p>";
+  html += "<p>IP: " + WiFi.localIP().toString() + "</p>";
+  html += "</div></body></html>";
+  server.send(200, "text/html", html);
+}
+
+void handleEstado() {
+  String json = "{\"valor\":" + String(valorSensor) + ",\"estado\":\"" + estadoActual + "\"}";
+  server.send(200, "application/json", json);
+}
